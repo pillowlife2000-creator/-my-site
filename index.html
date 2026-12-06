@@ -94,14 +94,13 @@
     .feature { position: relative; width: min(460px, calc(82vh * 9 / 16)); max-width: 100%; margin: 0 auto 2rem; border-radius: 4px; overflow: hidden; }
     .feature video { display: block; width: 100%; height: auto; }
     .feature::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; width: 72px; height: 72px; border-top: 6px solid var(--teal); border-left: 6px solid var(--teal); pointer-events: none; }
-    .more-videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; max-width: 760px; margin: 0 auto 1.25rem; }
-    .more-videos figure { background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .more-videos { display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.2rem 0 1rem; margin: 0 -1.25rem; padding-inline: 1.25rem; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+    .more-videos figure { flex: 0 0 min(270px, 72vw); scroll-snap-align: start; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 0; }
     .more-videos video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--ink); }
     .more-videos figcaption { padding: 0.9rem 1.1rem; font-weight: 500; }
     .more-videos figure.wide { grid-column: 1 / -1; }
     .more-videos figure.wide video { aspect-ratio: 16 / 9; object-fit: contain; }
     @media (max-width: 700px) { .sec { padding: 3.5rem 0; } .head { margin-bottom: 2rem; } #promo-sec { padding-top: 0.5rem; } }
-    @media (max-width: 460px) { .more-videos { grid-template-columns: 1fr; max-width: 340px; } }
     @media (max-width: 600px) { .more-videos { gap: 0.75rem; } .more-videos figcaption { padding: 0.6rem 0.7rem; font-size: 0.9rem; } }
     .works { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
     .work { position: relative; overflow: hidden; cursor: zoom-in; background: var(--soft); border-radius: 4px; }
@@ -378,7 +377,7 @@
 <section class="sec" id="clients" hidden>
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">עבודות ללקוחות</span>
+      <span class="eyebrow">עבודות</span>
     </div>
     <div class="more-videos" id="moreVideos" hidden></div>
   </div>
@@ -517,11 +516,47 @@
     <div class="faq reveal">
       <details>
         <summary>זה לא ייראה כמו AI מזויף?</summary>
-        <p>כל פריים נבדק ומתוקן ידנית, לפי התוכניות שלכם. תראו בעצמכם בעבודות.</p>
+        <p>כל פריים נבדק ומתוקן ידנית, לפי התוכניות והמפרט שלכם, עד שהוא נראה כמו הפרויקט האמיתי. את התוצאה אפשר לראות בעבודות למעלה.</p>
+      </details>
+      <details>
+        <summary>הפרסומת תתאים לתוכנית המאושרת?</summary>
+        <p>כן. עובדים לפי התוכניות שאתם שולחים: גובה, חזיתות וחומרים. מה שלא בתוכנית לא נכנס, ולכל שימוש שיווקי אפשר להוסיף ״להמחשה בלבד״.</p>
+      </details>
+      <details>
+        <summary>מה צריך לשלוח כדי להתחיל?</summary>
+        <p>תוכניות קומה, חזיתות, הדמיה קיימת או קובץ מהאדריכל, ומשפט על קהל היעד. אם אין עדיין, מספיקה תמונה של הבניין או של המגרש.</p>
       </details>
       <details>
         <summary>יש לנו כנס דיירים או השקה בתאריך קבוע. אפשר להספיק?</summary>
-        <p>ספרו לי את התאריך ואגיד לכם בכנות מה ריאלי.</p>
+        <p>ספרו לי את התאריך כבר בהודעה הראשונה. אגיד לכם בכנות אם אפשר, ומה ריאלי להכין בזמן.</p>
+      </details>
+      <details>
+        <summary>כמה זה עולה?</summary>
+        <p>מ-₪2,900 לפרסומת של עד 30 שניות ומ-₪5,200 לעד 60 שניות, בתוספת מע״מ. המחיר המדויק תלוי בחומרים הקיימים, בכמות השוטים ובמורכבות הסיפור.</p>
+      </details>
+      <details>
+        <summary>כמה תיקונים כלולים?</summary>
+        <p>שני סבבי תיקונים כלולים במחיר. שינוי קונספט או תסריט אחרי שאושרו מתומחר בנפרד.</p>
+      </details>
+      <details>
+        <summary>איך משלמים?</summary>
+        <p>50% מקדמה לפני תחילת העבודה, ו-50% יתרה עם אישור הגרסה הסופית.</p>
+      </details>
+      <details>
+        <summary>של מי הסרטון בסוף?</summary>
+        <p>הסרטון המוגמר הוא שלכם לשימוש שיווקי בפרויקט. תנאי השימוש מפורטים בהצעת המחיר.</p>
+      </details>
+      <details>
+        <summary>אנחנו חברה גדולה עם הרבה פרויקטים. אתם מסוגלים לעמוד בהיקף?</summary>
+        <p>כן. אני מנהל כל פרויקט, ושני יוצרים מהצוות שלי מצטרפים לפי ההיקף, כך שאפשר להריץ כמה פרויקטים במקביל. תמיד תהיה לכם כתובת אחת.</p>
+      </details>
+      <details>
+        <summary>אפשר לעבוד באופן קבוע?</summary>
+        <p>כן. ליזמים ולמשרדי שיווק עם כמה פרויקטים יש עבודה חודשית קבועה, עם עדיפות בתור.</p>
+      </details>
+      <details>
+        <summary>באילו פורמטים מקבלים את הסרטון?</summary>
+        <p>בכל פורמט שצריך: אנכי לרילס וסטורי, מרובע לפיד ורחב לטלוויזיה ולמסכי מכירות. מספרים לי איפה הוא יוצג, ואני מתאים.</p>
       </details>
     </div>
   </div>

@@ -23,7 +23,7 @@ window.SITE_MEDIA = {
   // כדי להחליף חומר, מחליפים את הקישור. promo: null מסתיר את הקטע.
   // תמונות אמיתיות (צילומי סטוק מ-Pexels ו-Unsplash, שמורים ב-Kolbo). לפני/אחרי נשאר הדמיה.
   // סרטון הדוגמה הקצר שבקטע ״שלושים שניות״ (מחליף את האנימציה בקוד).
-  promoVideo: { src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg' },
+  promoVideo: { src: 'media/reels/sharon.mp4', poster: 'media/reels/sharon.jpg' },
 
   promo: {
     music: 'https://media.kolbo.ai/kolboai-media/generated-music/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/CUT-productions-real-24b6f6bb-91b3-45e2-bedd-02d11f749f11-chirp-hawk%20-%20Track%201.mp3',
@@ -49,8 +49,9 @@ window.SITE_MEDIA = {
   // שאר הסרטונים בתיקייה מופיעים מתחת לראשי, ונפתחים בלחיצה. אפשר להוסיף גם כאן ידנית:
   moreVideos: [
     { src: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793228522051-shviro_v.mp4', title: 'שבירו בחיפה' },
+    { src: 'media/reels/japan.mp4', title: 'בית בהשראת יפן' },
     { src: 'media/reels/sharon.mp4', title: 'מרחבי השרון' },
-    // { src: 'media/works/סרטון.mp4', title: 'שם' },
+    { src: 'media/reels/luxury.mp4', title: 'בנגקוק' },
   ],
 
   // לפני ואחרי. אפשר להוסיף עוד זוגות.
