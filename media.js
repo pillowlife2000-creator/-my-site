@@ -36,7 +36,7 @@ window.SITE_MEDIA = {
     penthouse: K + 'Photorealistic-exterior-v-6ae1684dd5b5ff1bb9c9e925-nano-banana-pro.jpeg',
     aerial: K + 'Photorealistic-aerial-dro-6ae1684dd5b5ff1bb9c9e924-nano-banana-pro.jpeg',
     kitchen: K + 'Photorealistic-interior-v-6ae1684da7f161b804227c3f-nano-banana-pro.jpeg',
-    logo: 'images/logo.png'
+    logo: 'images/logo-light.png'
   },
 
   // הסרטון הראשי של העבודות: מתנגן לבד כל הזמן.
