@@ -208,7 +208,7 @@
       sweep(ctx, prog(t, 0.15, 1.6), 0.35, '120,230,215');
       var lw = 260 * outExpo(prog(t, 0.2, 1.0));
       ctx.fillStyle = TEAL; ctx.globalAlpha = o; ctx.fillRect(W / 2 - lw / 2, 700, lw, 8); ctx.globalAlpha = 1;
-      tag(ctx, 'CUT productions', W / 2, 600, outCubic(prog(t, 0.2, 0.7)) * (1 - prog(t, 2.9, 3.3)));
+      tag(ctx, 'DREAM PRODUCTION', W / 2, 600, outCubic(prog(t, 0.2, 0.7)) * (1 - prog(t, 2.9, 3.3)));
       kinetic(ctx, 'מוכרים פרויקט', W / 2, 900, 132, t, 0.45, { out: 3.0 });
       kinetic(ctx, 'שעוד לא קיים?', W / 2, 1060, 132, t, 1.05, { out: 3.05, color: '#5fd8cc' });
       kinetic(ctx, 'ככה מראים אותו לקונים', W / 2, 1210, 54, t, 1.9, { weight: 400, out: 3.1, alpha: 0.85 });
