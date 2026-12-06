@@ -8,7 +8,12 @@
   <meta name="description" content="פרסומות וסרטוני פרויקט ליזמי נדל״ן והתחדשות עירונית: שהדיירים והקונים יראו את הבית שלהם לפני שהוא נבנה. נוצר ב-AI, מבוים ביד, בנוי על התוכניות שלכם." />
   <meta property="og:title" content="שהדיירים והקונים יראו את הבית שלהם, לא עוד מגדל" />
   <meta property="og:description" content="פרסומות וסרטוני פרויקט ליזמי נדל״ן. דברו איתי בוואטסאפ." />
-  <meta property="og:image" content="images/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pillowlife2000-creator.github.io/-my-site/" />
+  <meta property="og:image" content="https://pillowlife2000-creator.github.io/-my-site/images/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script src="tracking.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -198,6 +203,9 @@
     footer .f-brand { font-weight: 700; color: #fff; letter-spacing: 0.04em; }
     footer .f-brand span { color: var(--teal); }
 
+    .wa-fab { position: fixed; z-index: 41; left: 16px; bottom: 20px; width: 54px; height: 54px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; box-shadow: 0 8px 22px rgba(0,0,0,0.25); text-decoration: none; }
+    body:not(.past-fly) .wa-fab { display: none; }
+    @media (max-width: 900px) { .wa-fab { bottom: 84px; width: 50px; height: 50px; font-size: 1.7rem; } }
     .sticky { display: none; position: fixed; bottom: 0; right: 0; left: 0; z-index: 40; padding: 0.75rem 1rem; background: rgba(255,255,255,0.97); border-top: 1px solid var(--line); }
     .sticky .btn { width: 100%; justify-content: center; }
     @media (max-width: 900px) { .sticky { display: block; } }
@@ -489,6 +497,11 @@
         <p>מהרחוב, לאורך הבניין ועד הסלון, בתנועת מצלמה אחת. הרגע שבו הקונה מבין שהוא רוצה לגור שם.</p>
       </div>
       <div class="svc">
+        <i class="fas fa-tv"></i>
+        <h3>פרסומת לטלוויזיה ולמסכים</h3>
+        <p>פרסומת באורך ובפורמט שידור, בגרסאות של 15, 30 או 45 שניות, מוכנה לטלוויזיה, לקולנוע, לרשתות ולמסכי המכירות בפרויקט.</p>
+      </div>
+      <div class="svc">
         <i class="fas fa-pen-nib"></i>
         <h3>תסריט וקונספט</h3>
         <p>לא רק סרטון: מחליטים יחד מה לומר, למי ובאיזה סדר, כדי שהפרסומת תדבר אל הקהל של הפרויקט שלכם.</p>
@@ -588,6 +601,18 @@
         <p>כן. אני מנהל כל פרויקט בעצמי, מהתסריט ועד המסירה, ולצידי שני יוצרים מהצוות שלי שמצטרפים לפי היקף העבודה. כך אפשר להריץ כמה פרויקטים וסדרות תוכן במקביל, בלי לפגוע ברמה ובלי לחלק אתכם בין כמה אנשים. לכל נושא יש כתובת אחת.</p>
       </details>
       <details>
+        <summary>אפשר פרסומת לטלוויזיה? באילו פורמטים מקבלים את הסרטון?</summary>
+        <p>כן. אפשר פרסומת לטלוויזיה ולקולנוע, וגם גרסאות אנכיות לרילס וסטורי, מרובעות לפיד ורחבות למסכי מכירות. ספרו לי איפה הפרסומת תוצג, ואכין את הגרסה המתאימה לכל מקום.</p>
+      </details>
+      <details>
+        <summary>כמה תיקונים כלולים?</summary>
+        <p>ההצעה כוללת סבבי תיקונים מוגדרים מראש: על התסריט, על הפריימים הראשונים ועל הסרטון המוגמר. כך תמיד יודעים איפה עומדים, ואין הפתעות בדרך.</p>
+      </details>
+      <details>
+        <summary>של מי הסרטון בסוף?</summary>
+        <p>הסרטון המוגמר הוא שלכם, לשימוש שיווקי בפרויקט. תנאי השימוש מפורטים בהצעת המחיר.</p>
+      </details>
+      <details>
         <summary>אפשר לעבוד באופן קבוע?</summary>
         <p>כן. ליזמים ולמשרדי שיווק עם כמה פרויקטים יש אפשרות לעבודה חודשית קבועה, עם עדיפות בתור.</p>
       </details>
@@ -648,9 +673,11 @@
 <footer>
   <div class="wrap">
     <span class="f-brand">Dream<span>.</span> Production</span>
-    <span>© 2026 · שליו רביבו · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></span>
+    <span>© 2026 · שליו רביבו · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a> · <a href="accessibility.html" style="color:inherit">הצהרת נגישות</a></span>
   </div>
 </footer>
+
+<a class="wa-fab" href="https://api.whatsapp.com/send?phone=972503838810&text=%D7%94%D7%99%D7%99%20%D7%A9%D7%9C%D7%99%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%9C%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98" target="_blank" rel="noopener" aria-label="וואטסאפ"><i class="fa-brands fa-whatsapp"></i></a>
 
 <div class="sticky"><a href="#contact" class="btn btn-solid">רוצה כזה לפרויקט שלי</a></div>
 
