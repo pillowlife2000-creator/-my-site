@@ -273,7 +273,7 @@
     .reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
     .reels figure { aspect-ratio: 9 / 16; background: var(--ink); border-radius: 4px; overflow: hidden; position: relative; }
     .reels video, .reels iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
-    .reels figcaption { position: absolute; bottom: 0; right: 0; left: 0; padding: 1.2rem 0.9rem 0.7rem; color: #fff; font-size: 0.9rem; background: linear-gradient(0deg, rgba(31,31,27,0.85), transparent); }
+    .reels figcaption { pointer-events: none; position: absolute; bottom: 0; right: 0; left: 0; padding: 1.2rem 0.9rem 0.7rem; color: #fff; font-size: 0.9rem; background: linear-gradient(0deg, rgba(31,31,27,0.85), transparent); }
     .ba-wrap { display: grid; gap: 2rem; }
     .ba-title { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 3rem; }
@@ -416,7 +416,7 @@
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">רילס וסרטונים</span>
-      <h2>תוכן וידאו לפרויקטים</h2>
+      <h2>פרסומות מוגמרות</h2>
     </div>
     <div class="reels" id="reels"></div>
   </div>
@@ -798,11 +798,17 @@
     var f = el('figure');
     f.innerHTML = (r.type === 'youtube'
       ? '<iframe src="https://www.youtube.com/embed/' + esc(r.id) + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'
-      : videoTag(r.src))
+      : '<video src="' + esc(r.src) + '"' + (r.poster ? ' poster="' + esc(r.poster) + '"' : '') + ' controls playsinline preload="none"></video>')
       + (r.title ? '<figcaption>' + esc(r.title) + '</figcaption>' : '');
     reels.appendChild(f);
   });
-  if ((M.reels || []).length) { document.getElementById('reelsSec').hidden = false; watchVideos(reels); }
+  if ((M.reels || []).length) {
+    document.getElementById('reelsSec').hidden = false;
+    reels.addEventListener('play', function (e) {
+      reels.querySelectorAll('video').forEach(function (v) { if (v !== e.target) v.pause(); });
+      var fc = e.target.parentNode.querySelector('figcaption'); if (fc) fc.style.display = 'none';
+    }, true);
+  }
 
   watchVideos(document);
 
