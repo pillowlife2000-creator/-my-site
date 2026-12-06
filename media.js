@@ -50,7 +50,7 @@ window.SITE_MEDIA = {
   moreVideos: [
     { src: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793228522051-shviro_v.mp4', title: 'שבירו בחיפה' },
     { src: 'media/reels/sharon.mp4', title: 'מרחבי השרון' },
-    { src: 'media/reels/luxury.mp4', title: 'מרגיש כמו מלון יוקרתי' },
+    { src: 'media/reels/luxury.mp4', title: 'בנגקוק' },
     // { src: 'media/works/סרטון.mp4', title: 'שם' },
   ],
 
