@@ -176,7 +176,7 @@
     /* FAQ */
     .faq { max-width: 780px; }
     .faq details { border-bottom: 1px solid var(--line); padding: 1.3rem 0; }
-    .faq summary { cursor: pointer; list-style: none; font-weight: 500; font-size: 1.15rem; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary { min-height: 44px; align-items: center; cursor: pointer; list-style: none; font-weight: 500; font-size: 1.15rem; display: flex; justify-content: space-between; gap: 1rem; }
     .faq summary::-webkit-details-marker { display: none; }
     .faq summary::after { content: '+'; color: var(--teal-d); font-weight: 700; }
     .faq details[open] summary::after { content: '−'; }
@@ -187,7 +187,7 @@
     @media (max-width: 900px) { .contact { grid-template-columns: 1fr; gap: 2.5rem; } }
     .contact-side p { color: var(--muted); margin-bottom: 2rem; }
     .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-links a { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; font-size: 1.05rem; font-weight: 500; }
+    .contact-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; font-size: 1.05rem; font-weight: 500; }
     .contact-links i { color: var(--teal-d); width: 1.2rem; font-size: 1.2rem; }
     form { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 2rem; }
     form .field { margin-bottom: 1.2rem; }
@@ -306,7 +306,7 @@
     .steps-stills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; }
     .steps-lead { font-size: 1.15rem; color: var(--ink); margin-bottom: 1.4rem; }
     .steps-stills figure { margin: 0; }
-    .steps-stills figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+    .steps-stills figcaption { font-size: 1rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
     .steps-stills img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; display: block; }
     .steps-arrow { color: var(--teal-d); font-weight: 700; margin: 0 0 0.8rem; }
     .steps-vid { aspect-ratio: 9 / 16; background: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(31,31,27,0.45); }
@@ -336,7 +336,7 @@
       <li><a href="#pricing">מחירים</a></li>
       <li><a href="#about">אודות</a></li>
     </ul>
-    <a href="#contact" class="btn btn-solid nav-cta">לשיחה קצרה</a>
+    <a href="#contact" class="btn btn-solid nav-cta">קבלו הצעה</a>
   </div>
 </nav>
 
@@ -365,7 +365,7 @@
         <h2>ושם הם מחליטים.</h2>
         
         <div class="hero-ctas">
-          <a href="#contact" class="btn btn-solid">רוצה כזה לפרויקט שלי <i class="fas fa-arrow-left"></i></a>
+          <a href="#contact" class="btn btn-solid">קבלו הצעה לפרויקט <i class="fas fa-arrow-left"></i></a>
           <a href="#work" class="btn btn-ghost">לצפייה בפרסומות</a>
         </div>
       </div>
@@ -398,10 +398,10 @@
   <div class="wrap">
     <div class="promo-wrap">
       <div class="promo-copy reveal">
-        <span class="eyebrow">מה אנחנו עושים</span>
+        <span class="eyebrow">מה אני עושה</span>
         <h2>מתוכנית לפרסומת,<br />בסרטון אחד</h2>
         <p>הופכים תוכניות והדמיות לפרסומת קולנועית שמראה את הבית והחיים בו, עוד לפני שהבניין נבנה.</p>
-        <a class="btn btn-solid" href="#contact">רוצה כזה לפרויקט שלי</a>
+        <a class="btn btn-solid" href="#contact">קבלו הצעה לפרויקט</a>
       </div>
       <div class="feature reveal" id="feature" hidden></div>
     </div>
@@ -421,10 +421,10 @@
         <p class="steps-lead">הלקוח שולח תמונות פשוטות של הפרויקט. אני מכניס להן חיים: תנועה, אור ואנשים שגרים בתוכן. ככה נולדת פרסומת שנוגעת ברגש, ורגש הוא מה שגורם לקונה להתאהב ולקנות.</p>
         <p class="steps-arrow">הלוקיישנים שמהם התחלנו</p>
         <div class="steps-stills">
-          <figure><img src="media/bangkok/1.jpg" alt="כניסה לוילה" loading="lazy" /><figcaption>הכניסה</figcaption></figure>
-          <figure><img src="media/bangkok/2.jpg" alt="בריכה וחזית הבית" loading="lazy" /><figcaption>הבריכה</figcaption></figure>
-          <figure><img src="media/bangkok/3.jpg" alt="סלון עם נוף לבריכה" loading="lazy" /><figcaption>הסלון</figcaption></figure>
-          <figure><img src="media/bangkok/5.jpg" alt="מטבח פתוח לגינה" loading="lazy" /><figcaption>המטבח</figcaption></figure>
+          <figure><img src="media/bangkok/1.jpg" width="540" height="956" alt="כניסה לוילה" loading="lazy" /><figcaption>הכניסה</figcaption></figure>
+          <figure><img src="media/bangkok/2.jpg" width="540" height="956" alt="בריכה וחזית הבית" loading="lazy" /><figcaption>הבריכה</figcaption></figure>
+          <figure><img src="media/bangkok/3.jpg" width="540" height="956" alt="סלון עם נוף לבריכה" loading="lazy" /><figcaption>הסלון</figcaption></figure>
+          <figure><img src="media/bangkok/5.jpg" width="540" height="956" alt="מטבח פתוח לגינה" loading="lazy" /><figcaption>המטבח</figcaption></figure>
         </div>
       </div>
     </div>
@@ -435,7 +435,7 @@
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">ב־30 שניות</span>
-      <h2>מה אנחנו עושים</h2>
+      <h2>מה אני עושה</h2>
     </div>
     <div class="explainer reveal"><video id="explainer" controls playsinline preload="metadata"></video></div>
   </div>
@@ -473,22 +473,17 @@
       <div class="svc">
         <i class="fas fa-film"></i>
         <h3>פרסומת לפרויקט</h3>
-        <p>סרטון קולנועי שמציג את הבניין, השכונה והחיים שבתוכם, מוכן לרשתות ולמשרד המכירות.</p>
+        <p>הבניין, השכונה והחיים בתוכם, בסרטון אחד לרשתות ולמשרד המכירות.</p>
       </div>
       <div class="svc">
         <i class="fas fa-people-group"></i>
         <h3>״לפני ואחרי״ לדיירים</h3>
-        <p>הבניין החדש בתוך הרחוב המוכר, מאותה זווית, כדי שהדייר יבין מה הוא מקבל לפני שהוא חותם.</p>
+        <p>הבניין החדש באותה זווית של הרחוב הקיים. הדייר רואה מה הוא מקבל לפני שהוא חותם.</p>
       </div>
       <div class="svc">
         <i class="fas fa-plane"></i>
         <h3>סרטון מעוף אל תוך הדירה</h3>
-        <p>תנועת מצלמה אחת מהרחוב, לאורך הבניין ועד הסלון, ברגע שבו הקונה מבין שהוא רוצה לגור שם.</p>
-      </div>
-      <div class="svc">
-        <i class="fas fa-pen-nib"></i>
-        <h3>תסריט וקונספט</h3>
-        <p>מחליטים מה לומר, למי ובאיזה סדר, כדי שהפרסומת תדבר אל קהל היעד של הפרויקט.</p>
+        <p>מצלמה אחת, מהרחוב ועד הסלון.</p>
       </div>
     </div>
   </div>
@@ -498,22 +493,24 @@
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">מחירים</span>
+      <h2>מה זה עולה</h2>
     </div>
     <div class="price-grid reveal">
       <div class="price"><h3>פרסומת עד 30 שניות</h3><b dir="ltr">₪2,900–3,900</b><small>+ מע״מ</small></div>
       <div class="price"><h3>פרסומת עד 60 שניות</h3><b dir="ltr">₪5,200–7,000</b><small>+ מע״מ</small></div>
     </div>
-    <p class="price-note">כולל תסריט, שוטים, קריינות, סאונד ועריכה · 2 סבבי תיקונים · 50% מקדמה</p>
+    <p class="price-note">כולל שוטים, קריינות, סאונד ועריכה · 2 סבבי תיקונים · 50% מקדמה · תסריט וקונספט כלולים</p>
+    <p class="price-note"><a class="btn btn-solid" href="#contact">קבלו הצעה לפרויקט</a></p>
   </div>
 </section>
 
 <section class="sec" id="about">
   <div class="wrap about">
-    <img src="images/me.png" alt="שליו רביבו" loading="lazy" class="reveal" />
+    <img src="images/me.png" width="1100" height="825" alt="שליו רביבו" loading="lazy" class="reveal" />
     <div class="reveal">
       <span class="eyebrow">מי אני</span>
       <h2>היי, אני שליו רביבו</h2>
-      <p><strong>אני יוצר פרסומות לנדל״ן ברמה בינלאומית.</strong></p>
+      <p><strong>אני יוצר פרסומות לנדל״ן.</strong></p>
       <p>כל פרויקט עובר דרכי, מהתסריט ועד הפריים האחרון. אתם עובדים מול כתובת אחת.</p>
     </div>
   </div>
@@ -535,7 +532,11 @@
         <p>ספרו לי את התאריך כבר בהודעה הראשונה. אגיד לכם בכנות אם אפשר, ומה ריאלי להכין בזמן.</p>
       </details>
       <details>
-        <summary>איך עובדים: תיקונים ותשלום?</summary>
+        <summary>מתי זה מוכן?</summary>
+        <p>3 ימי עסקים מרגע תחילת העבודה.</p>
+      </details>
+      <details>
+        <summary>כמה תיקונים יש ואיך משלמים?</summary>
         <p>שני סבבי תיקונים כלולים במחיר. 50% מקדמה לפני תחילת העבודה, ו-50% יתרה עם אישור הגרסה הסופית.</p>
       </details>
       <details>
@@ -570,13 +571,13 @@
           <div class="err" id="phoneErr">נא להזין מספר טלפון תקין</div>
         </div>
         <div class="field">
-          <label for="company">חברה</label>
+          <label for="company">חברה (לא חובה)</label>
           <input id="company" type="text" autocomplete="organization" />
         </div>
         <div class="field">
-          <label for="role">סוג פעילות</label>
+          <label for="role">סוג פעילות (לא חובה)</label>
           <select id="role">
-            <option value="">בחרו...</option>
+            <option value="">בחרו (לא חובה)</option>
             <option value="נדלן – יזם התחדשות עירונית">יזם התחדשות עירונית</option>
             <option value="נדלן – יזם / חברת בנייה">יזם / חברת בנייה</option>
             <option value="נדלן – משרד שיווק">משרד שיווק נדל״ן</option>
@@ -585,17 +586,20 @@
           </select>
           <div class="err" id="roleErr">נא לבחור סוג פעילות</div>
         </div>
-        <button class="btn btn-solid" type="submit" id="submitBtn">שליחה</button>
-        <p style="font-size:0.8rem;color:var(--muted);margin-top:0.9rem">בשליחת הטופס אתם מאשרים שניצור איתכם קשר. <a href="privacy.html">מדיניות פרטיות</a></p>
+        <button class="btn btn-solid" type="submit" id="submitBtn">קבלו הצעה</button>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0.7rem">אחזור אליכם בימי עבודה · ללא התחייבות</p>
+        <p id="formErr" role="alert" style="display:none;color:#b3261e;margin-top:0.7rem">משהו השתבש. נסו שוב, או כתבו לי בוואטסאפ.</p>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0.9rem">הפרטים ישמשו רק כדי לחזור אליכם. בשליחת הטופס אתם מאשרים שניצור איתכם קשר. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="success" id="success">
         <h3>הפנייה התקבלה</h3>
-        <p>אחזור אליכם בהקדם לשיחה קצרה.</p>
+        <p>קיבלתי. אחזור אליכם בימי עבודה.</p>
       </div>
     </div>
   </div>
 </section>
 
+<style>footer a{display:inline-block;padding:0.7rem 0.3rem}</style>
 <footer>
   <div class="wrap">
     <span class="f-brand">Dream<span>.</span> Production</span>
@@ -605,7 +609,7 @@
 
 <a class="wa-fab" href="https://api.whatsapp.com/send?phone=972503838810&text=%D7%94%D7%99%D7%99%20%D7%A9%D7%9C%D7%99%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%9C%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98" target="_blank" rel="noopener" aria-label="וואטסאפ"><i class="fa-brands fa-whatsapp"></i></a>
 
-<div class="sticky"><a href="#contact" class="btn btn-solid">רוצה כזה לפרויקט שלי</a></div>
+<div class="sticky"><a href="#contact" class="btn btn-solid">קבלו הצעה לפרויקט</a></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <button class="modal-x" id="modalX" aria-label="סגירה">&times;</button>
@@ -863,15 +867,14 @@
     let valid = true;
     if (name.length < 2)                     { document.getElementById('nameErr').style.display = 'block'; valid = false; }
     if (phone.replace(/\D/g, '').length < 9) { document.getElementById('phoneErr').style.display = 'block'; valid = false; }
-    if (!role)                               { document.getElementById('roleErr').style.display = 'block'; valid = false; }
     if (!valid) return;
 
-    btn.disabled = true; btn.textContent = 'שולח...';
+    btn.disabled = true; btn.textContent = 'שולחים…';
     let utm = '';
     try { utm = sessionStorage.getItem('utm') || ''; } catch (err) {}
     const businessType = [role, company, utm && 'utm: ' + utm].filter(Boolean).join(' | ');
     const { error } = await supabase.from('leads').insert({ name, phone, business_type: businessType });
-    if (error) { btn.disabled = false; btn.textContent = 'שליחה'; alert('אירעה שגיאה, נסו שוב.'); return; }
+    if (error) { btn.disabled = false; btn.textContent = 'קבלו הצעה'; var fe=document.getElementById('formErr'); fe.style.display='block'; return; }
     window.trackLead?.(role);
     document.getElementById('leadForm').style.display = 'none';
     document.getElementById('success').style.display = 'block';
