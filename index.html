@@ -265,6 +265,9 @@
     @media (prefers-reduced-motion: reduce) { .fly-step { transition: none; } }
 
     /* PROMO (vertical animation drawn by promo.js) */
+    .promo-frame [hidden] { display: none !important; }
+    .promo-solo { width: min(380px, 100%); margin: 0 auto 2.5rem; }
+    .promo-cap { text-align: center; color: var(--muted); font-size: 0.95rem; margin-top: 0.8rem; }
     .promo-wrap { display: grid; grid-template-columns: 1fr minmax(260px, 400px); gap: 4rem; align-items: center; }
     .promo-copy p { color: var(--muted); max-width: 30rem; margin: 1rem 0 1.8rem; }
     .promo-frame { position: relative; aspect-ratio: 9 / 16; background: #0f1110; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(31,31,27,0.45); cursor: pointer; }
@@ -361,29 +364,10 @@
   </ul>
 </div>
 
-<section class="sec soft" id="promo-sec">
-  <div class="wrap promo-wrap">
-    <div class="promo-copy reveal">
-      <span class="eyebrow">דוגמה קצרה</span>
-      <h2>שלושים שניות<br />שמראות מה אני עושה</h2>
-      <p>סרטון אנכי אחד, מהתסריט ועד הצבע והקול. אותו סגנון, אבל עם הפרויקט שלכם.</p>
-      <a class="btn btn-solid" href="#contact">רוצה כזה לפרויקט שלי</a>
-    </div>
-    <div class="promo-frame reveal">
-      <canvas id="promo" aria-label="סרטון תדמית של Dream Production"></canvas>
-      <video id="promoVideo" controls playsinline preload="none" hidden></video>
-      <button class="promo-sound" id="promoSound" type="button" aria-label="הפעלת סאונד"><i class="fa-solid fa-volume-xmark"></i></button>
-      <div class="promo-bar"><span id="promoBar"></span></div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="clients" hidden>
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">עבודות ללקוחות</span>
-      <h2>פרסומות שהפקתי<br/>ללקוחות אמיתיים</h2>
-      <p class="lead">פרויקטים שהוזמנו, אושרו ופורסמו.</p>
     </div>
     <div class="more-videos" id="moreVideos" hidden></div>
   </div>
@@ -395,6 +379,15 @@
       <span class="eyebrow">פרויקטי קונספט</span>
       <h2>ככה נראה פרויקט<br/>שעוד לא נבנה</h2>
       <p class="lead">עבודות שיצרתי בסטודיו להמחשת סגנון העבודה. בלי צוות צילום, בלי סט ובלי לחכות שהבניין ייבנה.</p>
+    </div>
+    <div class="promo-solo" id="promo-sec">
+      <div class="promo-frame reveal">
+        <canvas id="promo" aria-label="סרטון תדמית של Dream Production"></canvas>
+        <video id="promoVideo" controls playsinline preload="none" hidden></video>
+        <button class="promo-sound" id="promoSound" type="button" aria-label="הפעלת סאונד"><i class="fa-solid fa-volume-xmark"></i></button>
+        <div class="promo-bar"><span id="promoBar"></span></div>
+      </div>
+      <p class="promo-cap">שלושים שניות שמראות מה אני עושה</p>
     </div>
     <div class="feature reveal" id="feature" hidden></div>
     <div class="works" id="gallery"></div>
