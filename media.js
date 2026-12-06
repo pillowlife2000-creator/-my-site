@@ -73,6 +73,8 @@ window.SITE_MEDIA = {
 
   // רילס וסרטונים (למשל מהאינסטגרם). ריק = הקטע מוסתר.
   reels: [
-    // { type: 'video', src: 'media/reel1.mp4', title: 'שם הפרויקט' },
+    { type: 'video', src: 'media/reels/sharon.mp4', poster: 'media/reels/sharon.jpg', title: 'מרחבי השרון' },
+    { type: 'video', src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg', title: 'בית בהשראת יפן' },
+    { type: 'video', src: 'media/reels/luxury.mp4', poster: 'media/reels/luxury.jpg', title: 'מרגיש כמו מלון יוקרתי' },
   ]
 };
