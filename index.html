@@ -259,7 +259,7 @@
     .promo-wrap { display: grid; grid-template-columns: 1fr minmax(260px, 400px); gap: 4rem; align-items: center; }
     .promo-copy p { color: var(--muted); max-width: 30rem; margin: 1rem 0 1.8rem; }
     .promo-frame { position: relative; aspect-ratio: 9 / 16; background: #0f1110; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(31,31,27,0.45); cursor: pointer; }
-    .promo-frame canvas { width: 100%; height: 100%; display: block; }
+    .promo-frame canvas, .promo-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
     .promo-sound { position: absolute; top: 14px; left: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(15,17,16,0.55); color: #fff; font-size: 1rem; cursor: pointer; backdrop-filter: blur(6px); }
     .promo-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,0.15); }
     .promo-bar span { display: block; height: 100%; width: 0; background: var(--teal); margin-inline-start: auto; }
@@ -387,11 +387,12 @@
     <div class="promo-copy reveal">
       <span class="eyebrow">דוגמה קצרה</span>
       <h2>שלושים שניות<br />שמראות מה אני עושה</h2>
-      <p>הבניין, החיים שבתוכו ו״לפני ואחרי״ לאסיפת דיירים, בסרטון אנכי אחד. אותו סגנון, אבל עם הפרויקט שלכם.</p>
+      <p>סרטון אנכי אחד, מהתסריט ועד הצבע והקול. אותו סגנון, אבל עם הפרויקט שלכם.</p>
       <a class="btn btn-solid" href="#contact">רוצה כזה לפרויקט שלי</a>
     </div>
     <div class="promo-frame reveal">
       <canvas id="promo" aria-label="סרטון תדמית של Dream Production"></canvas>
+      <video id="promoVideo" controls playsinline preload="none" hidden></video>
       <button class="promo-sound" id="promoSound" type="button" aria-label="הפעלת סאונד"><i class="fa-solid fa-volume-xmark"></i></button>
       <div class="promo-bar"><span id="promoBar"></span></div>
     </div>
@@ -677,7 +678,12 @@
 
   // ── Promo: vertical animation drawn on a canvas, plays muted while on screen ──
   var promoSec = document.getElementById('promo-sec');
-  if (!M.promo || !window.CutPromo) promoSec.hidden = true;
+  if (M.promoVideo && M.promoVideo.src) {
+    var pv = document.getElementById('promoVideo');
+    pv.src = M.promoVideo.src; if (M.promoVideo.poster) pv.poster = M.promoVideo.poster; pv.hidden = false;
+    document.getElementById('promo').hidden = true; document.getElementById('promoSound').hidden = true;
+    document.querySelector('.promo-bar').hidden = true; document.querySelector('.promo-frame').style.cursor = 'default';
+  } else if (!M.promo || !window.CutPromo) promoSec.hidden = true;
   else {
     var promo = CutPromo.create(document.getElementById('promo'), { scale: window.innerWidth < 900 ? 0.5 : 0.66 });
     var promoBar = document.getElementById('promoBar'), soundBtn = document.getElementById('promoSound'), promoMuted = true, promoSeen = false;

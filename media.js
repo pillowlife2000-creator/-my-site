@@ -22,6 +22,9 @@ window.SITE_MEDIA = {
   // סרטון התדמית האנכי באתר (אנימציה בקוד, promo.js). כל שורה כאן היא חומר שמשתתף בו.
   // כדי להחליף חומר, מחליפים את הקישור. promo: null מסתיר את הקטע.
   // תמונות אמיתיות (צילומי סטוק מ-Pexels ו-Unsplash, שמורים ב-Kolbo). לפני/אחרי נשאר הדמיה.
+  // סרטון הדוגמה הקצר שבקטע ״שלושים שניות״ (מחליף את האנימציה בקוד).
+  promoVideo: { src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg' },
+
   promo: {
     music: 'https://media.kolbo.ai/kolboai-media/generated-music/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/CUT-productions-real-24b6f6bb-91b3-45e2-bedd-02d11f749f11-chirp-hawk%20-%20Track%201.mp3',
     main: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793228522051-shviro_v.mp4',
@@ -46,7 +49,8 @@ window.SITE_MEDIA = {
   // שאר הסרטונים בתיקייה מופיעים מתחת לראשי, ונפתחים בלחיצה. אפשר להוסיף גם כאן ידנית:
   moreVideos: [
     { src: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793228522051-shviro_v.mp4', title: 'שבירו בחיפה' },
-    { src: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793201199911-y38_web.mp4', title: 'פרויקט נדל״ן Y38' },
+    { src: 'media/reels/sharon.mp4', title: 'מרחבי השרון' },
+    { src: 'media/reels/luxury.mp4', title: 'מרגיש כמו מלון יוקרתי' },
     // { src: 'media/works/סרטון.mp4', title: 'שם' },
   ],
 
@@ -73,8 +77,5 @@ window.SITE_MEDIA = {
 
   // רילס וסרטונים (למשל מהאינסטגרם). ריק = הקטע מוסתר.
   reels: [
-    { type: 'video', src: 'media/reels/sharon.mp4', poster: 'media/reels/sharon.jpg', title: 'מרחבי השרון' },
-    { type: 'video', src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg', title: 'בית בהשראת יפן' },
-    { type: 'video', src: 'media/reels/luxury.mp4', poster: 'media/reels/luxury.jpg', title: 'מרגיש כמו מלון יוקרתי' },
   ]
 };
