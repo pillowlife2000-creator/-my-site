@@ -13,7 +13,7 @@ window.SITE_MEDIA = {
   // אנימציית הגלילה בראש העמוד: מהרחוב, לאורך הבניין, ועד הסלון.
   // הסרטון הועלה ל-4K עם שיפור איכות (Bytedance), ואז כווץ: מחשב 1440p, טלפון חיתוך אנכי 1080x1920 מהמרכז. פריים מפתח כל 4 פריימים לגלילה חלקה.
   scrollVideo: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793226118559-fpv_4k_desk2.mp4',
-  scrollVideoMobile: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793225614081-fpv_4k_mob.mp4',
+  scrollVideoMobile: 'media/hero/mobile.mp4',
   scrollPoster: K + 'Image-1-shows-the-residen-6ae16b22a7f161b80422821a-nano-banana-2-image.jpeg', // תמונת רקע לראש העמוד. ריק = פתיח לבן נקי
 
   // סרטון ההסבר.
