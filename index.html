@@ -88,6 +88,9 @@
 
     .clients-strip { padding: 3rem 0 2.5rem; text-align: center; }
     .clients-strip h2 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 1.2rem; }
+    .client-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.6rem 3.5rem; margin-bottom: 1.4rem; }
+    .client-logos img { display: block; max-width: 44%; object-fit: contain; }
+    .client-names { color: var(--muted); font-size: 1rem; }
     .clients-strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem 2.6rem; list-style: none; font-size: 1.25rem; font-weight: 700; }
     .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.4rem 0; background: var(--soft); }
     .strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 2.5rem; list-style: none; color: var(--ink); font-size: 0.95rem; font-weight: 500; }
@@ -400,14 +403,11 @@
 <section class="clients-strip" aria-label="לקוחות">
   <div class="wrap">
     <h2>עבדתי עם</h2>
-    <ul>
-      <li>ברודצקי</li>
-      <li>בי גושן</li>
-      <li>קבוצת מוש אשא</li>
-      <li>אשכול מגורים</li>
-      <li>קבוצת זיתוני</li>
-      <li>טבע קסטל</li>
-    </ul>
+    <div class="client-logos">
+      <img src="images/clients/teva-castel.png" width="700" height="265" alt="טבע קסטל" loading="lazy" style="height:64px;width:auto" />
+      <img src="images/clients/asha.png" width="700" height="382" alt="אשא" loading="lazy" style="height:76px;width:auto" />
+    </div>
+    <p class="client-names">וגם: ברודצקי · בי גושן · אשכול מגורים · קבוצת זיתוני</p>
   </div>
 </section>
 
