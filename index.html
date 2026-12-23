@@ -113,6 +113,7 @@
     .head { text-align: center; }
     .head .lead strong { color: var(--ink); font-weight: 700; }
     .do-lines { max-width: 760px; margin: 0 auto; text-align: center; display: grid; gap: 1.1rem; }
+    .do-lines p.dream { color: var(--teal-d); font-weight: 700; }
     .do-lines p { margin: 0; font-size: 1.45rem; line-height: 1.5; font-weight: 500; color: var(--ink); }
     @media (min-width: 900px) { .do-lines p { font-size: 1.85rem; } }
     .head .lead { max-width: 680px; margin: 1rem auto 0; color: var(--muted); font-size: 1.1rem; line-height: 1.7; }
@@ -124,13 +125,9 @@
     .hero-loop { object-fit: cover; }
     .works-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
     .works-rows { --h: 250px; display: grid; gap: 1.2rem; margin-top: 0.5rem; }
-    .w-marquee { direction: ltr; overflow: hidden; padding: 0.4rem 0 0.2rem; }
-    .w-track { display: flex; align-items: flex-start; gap: 0.8rem; width: max-content; padding: 0 0.4rem; will-change: transform; }
-    .w-marquee.l .w-track { animation: w-left var(--dur, 60s) linear infinite; }
-    .w-marquee.r .w-track { animation: w-right var(--dur, 60s) linear infinite; }
-    .w-marquee:hover .w-track, .works-rows.paused .w-track { animation-play-state: paused; }
-    @keyframes w-left { to { transform: translateX(-50%); } }
-    @keyframes w-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .w-marquee { direction: ltr; overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0 0.2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .w-marquee::-webkit-scrollbar { display: none; }
+    .w-track { display: flex; align-items: flex-start; gap: 0.8rem; width: max-content; padding: 0 0.4rem; }
     .w-card { flex: none; width: calc(var(--h) * 9 / 16); text-align: center; }
     .w-media { position: relative; height: var(--h); border-radius: 16px; overflow: hidden; background: #e9e8e4; box-shadow: 0 16px 34px -16px rgba(31,31,27,0.55); }
     .w-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -500,12 +497,12 @@
 <section class="sec" id="services">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">שירותים</span>
-      <h2>מה אנחנו עושים</h2>
+      <h2>מה אנחנו עושים?</h2>
     </div>
     <div class="do-lines reveal">
-      <p>פרסומות לפרויקטי נדל״ן, מוכנות לרשתות ולמשרד המכירות.</p>
+      <p>הפקת פרסומות לחברות נדל״ן, לרשתות החברתיות, לכנסים ולטלוויזיה.</p>
       <p>״לפני ואחרי״ לדיירים, כדי שיראו את הבניין החדש לפני שהם חותמים.</p>
+      <p class="dream">כל חלום שיש לכם, אנחנו הופכים למציאות. אין גבול למה שאנחנו יכולים לעשות, בין אם זו חברת נדל״ן או כל חברה אחרת.</p>
     </div>
   </div>
 </section>
@@ -517,8 +514,8 @@
       <h2>מה זה עולה</h2>
     </div>
     <div class="price-grid reveal">
-      <div class="price"><h3>פרסומת עד 30 שניות</h3><b dir="ltr">₪2,900–3,900</b><small>+ מע״מ</small></div>
-      <div class="price"><h3>פרסומת עד 60 שניות</h3><b dir="ltr">₪5,200–7,000</b><small>+ מע״מ</small></div>
+      <div class="price"><h3>פרסומת עד 30 שניות</h3><b dir="ltr">₪3,900–4,900</b><small>+ מע״מ</small></div>
+      <div class="price"><h3>פרסומת עד 60 שניות</h3><b dir="ltr">₪5,200–8,900</b><small>+ מע״מ</small></div>
     </div>
     <p class="price-note">התמחור נקבע לפי היקף ההפקה: אורך הסרטון, מספר השוטים, רמת הפירוט ומספר הסרטונים בהזמנה.</p>
     <p class="price-note"><a class="btn btn-solid" href="#contact">קבלו הצעה לפרויקט</a></p>
@@ -757,6 +754,7 @@
     var rows = document.getElementById('worksRows'), list = M.moreVideos || [];
     if (!list.length) return;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('clients').hidden = false; rows.hidden = false; // must be visible to measure widths
     [0, 1].forEach(function (ri) {
       var mine = list.filter(function (v) { return (v.row || 0) === ri; });
       if (!mine.length) return;
@@ -770,21 +768,50 @@
         return c;
       }
       mine.forEach(function (v) { track.appendChild(card(v, false)); });
-      if (!still) mine.forEach(function (v) { track.appendChild(card(v, true)); });
-      wrap.appendChild(track); rows.appendChild(wrap);
+      wrap.appendChild(track); rows.appendChild(wrap); rows.hidden = false;
+      // One set must be wider than nothing; repeat it so the loop never runs out of cards.
+      var W = track.scrollWidth || 1;
+      if (!still) { var copies = 2 + Math.ceil(Math.max(window.innerWidth, 1200) / W); for (var k = 0; k < copies; k++) mine.forEach(function (v) { track.appendChild(card(v, true)); }); }
+      wrap._W = W;
     });
     rows.hidden = false; document.getElementById('clients').hidden = false;
-    // Constant speed regardless of how many works there are.
-    rows.querySelectorAll('.w-track').forEach(function (t) { var w = t.scrollWidth / 2 || 1200; t.style.setProperty('--dur', Math.round(w / 38) + 's'); });
-    window.addEventListener('load', function () { rows.querySelectorAll('.w-track').forEach(function (t) { var w = t.scrollWidth / 2 || 1200; t.style.setProperty('--dur', Math.round(w / 38) + 's'); }); });
+    // Auto-scroll (left row moves one way, right row the other). A finger or mouse drag moves it by hand; it resumes afterwards.
+    var lanes = Array.prototype.slice.call(rows.querySelectorAll('.w-marquee')).map(function (w, i) { return { el: w, dir: i === 0 ? 1 : -1, pos: 0, held: false, t: 0 }; });
+    function W(l) { return l.el._W || 1; }
+    function init() { lanes.forEach(function (l) { l.pos = W(l); l.el.scrollLeft = l.pos; }); }
+    init(); window.addEventListener('load', init);
+    lanes.forEach(function (l) {
+      function hold() { l.held = true; clearTimeout(l.t); }
+      function release() { clearTimeout(l.t); l.t = setTimeout(function () { l.pos = l.el.scrollLeft; l.held = false; }, 1600); }
+      ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) { l.el.addEventListener(ev, hold, { passive: true }); });
+      ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'wheel'].forEach(function (ev) { l.el.addEventListener(ev, release, { passive: true }); });
+      l.el.addEventListener('mouseenter', hold); l.el.addEventListener('mouseleave', release);
+      l.el.addEventListener('scroll', function () { // keep the loop seamless when moved by hand
+        if (!l.held) return;
+        var w = W(l);
+        if (l.el.scrollLeft >= 2 * w) l.el.scrollLeft -= w; else if (l.el.scrollLeft < w) l.el.scrollLeft += w;
+      }, { passive: true });
+    });
+    var last = 0;
+    function tick(now) {
+      var dt = Math.min(now - last, 64); last = now;
+      if (!still && !rows.classList.contains('paused') && !document.hidden) {
+        lanes.forEach(function (l) {
+          if (l.held) return;
+          var w = W(l);
+          l.pos += l.dir * 0.04 * dt;
+          if (l.pos >= 2 * w) l.pos -= w; else if (l.pos < w) l.pos += w;
+          l.el.scrollLeft = l.pos;
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
     rows.addEventListener('click', function (e) {
       var b = e.target.closest('.w-play'); if (!b) return;
       openModal('<video class="vplayer" src="' + esc(b.dataset.src) + '" controls autoplay playsinline preload="auto"></video>');
       rows.classList.add('paused');
     });
-    var resume = null;
-    rows.addEventListener('pointerdown', function () { clearTimeout(resume); rows.classList.add('paused'); });
-    ['pointerup', 'pointercancel'].forEach(function (ev) { rows.addEventListener(ev, function () { clearTimeout(resume); resume = setTimeout(function () { if (!document.getElementById('modal').classList.contains('open')) rows.classList.remove('paused'); }, 1800); }); });
     var mo = document.getElementById('modal');
     new MutationObserver(function () { if (!mo.classList.contains('open')) rows.classList.remove('paused'); }).observe(mo, { attributes: true, attributeFilter: ['class'] });
   }
