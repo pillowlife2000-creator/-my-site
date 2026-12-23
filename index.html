@@ -88,14 +88,17 @@
 
     .intro-sec { padding: 0 0 3.5rem; }
     .intro-sec .explainer { max-width: 960px; margin: 0 auto; }
+    .marquee { direction: ltr; overflow: hidden; padding: 0.4rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .marquee-track { display: flex; align-items: center; width: max-content; gap: 3.5rem; list-style: none; padding: 0 1.75rem; animation: marquee 48s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track li { flex: none; display: flex; align-items: center; }
+    .marquee-track img { display: block; height: 64px; width: auto; max-width: 190px; object-fit: contain; }
+    .marquee-track li.tall img { height: 84px; max-width: 120px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @media (max-width: 600px) { .marquee-track { gap: 2.4rem; padding: 0 1.2rem; animation-duration: 40s; } .marquee-track img { height: 52px; max-width: 150px; } .marquee-track li.tall img { height: 70px; max-width: 100px; } }
+    @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee-track { animation: none; } .marquee-track li[aria-hidden] { display: none; } }
     .clients-strip { padding: 3rem 0 2.5rem; text-align: center; }
     .clients-strip h2 { font-size: 1.1rem; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 1.2rem; }
-    .client-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; max-width: 900px; margin: 0 auto; list-style: none; }
-    .client-tiles li { background: #fff; border: 1px solid var(--line); border-radius: 6px; height: 96px; display: flex; align-items: center; justify-content: center; padding: 0.8rem 1rem; }
-    .client-tiles span { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
-    .client-tiles li.dark { padding: 0; overflow: hidden; border-color: transparent; }
-    .client-tiles img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; }
-    @media (max-width: 600px) { .client-tiles { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .client-tiles li { height: 84px; } .client-tiles span { font-size: 1.05rem; } }
     .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.4rem 0; background: var(--soft); }
     .strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 2.5rem; list-style: none; color: var(--ink); font-size: 0.95rem; font-weight: 500; }
     .strip li::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--teal); margin-left: 0.7rem; transform: skewX(-20deg); }
@@ -401,17 +404,19 @@
 <section class="clients-strip" aria-label="לקוחות">
   <div class="wrap">
     <h2>בין לקוחותינו</h2>
-    <ul class="client-tiles">
-      <li><img src="images/clients/top-sharon.png" width="354" height="532" alt="TOP במרחבי השרון" loading="lazy" /></li>
-      <li><img src="images/clients/smood.png" width="700" height="188" alt="סמוד" loading="lazy" /></li>
-      <li class="dark" style="background:#1b1a19"><img src="images/clients/y38.png" width="382" height="474" alt="ירמיהו 38 ירושלים, by Ir Shalem" loading="lazy" style="padding:0.5rem 0" /></li>
-      <li><img src="images/clients/psagot.png" width="423" height="450" alt="פסגות" loading="lazy" /></li>
-      <li class="dark" style="background:#030303"><img src="images/clients/yechida.jpg" width="435" height="435" alt="היחידה הארצית לחקירות וביטחון" loading="lazy" /></li>
-      <li><img src="images/clients/brodetsky.png" width="735" height="564" alt="ברודצקי By Goshen" loading="lazy" /></li>
-      <li><img src="images/clients/asha.png" width="700" height="382" alt="אשא" loading="lazy" /></li>
-      <li><img src="images/clients/eshkol.png" width="800" height="410" alt="אשכול מגורים" loading="lazy" /></li>
-      <li><img src="images/clients/zeitouni.png" width="926" height="292" alt="קבוצת זיתוני" loading="lazy" /></li>
-      <li><img src="images/clients/teva-castel.png" width="700" height="265" alt="טבע קסטל" loading="lazy" /></li>
+  </div>
+  <div class="marquee" id="clientMarquee">
+    <ul class="marquee-track">
+        <li class="tall"><img src="images/clients/top-sharon.png" width="354" height="532" alt="TOP במרחבי השרון" loading="lazy" /></li>
+        <li><img src="images/clients/smood.png" width="700" height="188" alt="סמוד" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/y38.png" width="358" height="450" alt="ירמיהו 38 ירושלים, by Ir Shalem" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/psagot.png" width="423" height="450" alt="פסגות" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/yechida.png" width="266" height="277" alt="היחידה הארצית לחקירות וביטחון" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/brodetsky.png" width="735" height="564" alt="ברודצקי By Goshen" loading="lazy" /></li>
+        <li><img src="images/clients/asha.png" width="700" height="382" alt="אשא" loading="lazy" /></li>
+        <li><img src="images/clients/eshkol.png" width="800" height="410" alt="אשכול מגורים" loading="lazy" /></li>
+        <li><img src="images/clients/zeitouni.png" width="926" height="292" alt="קבוצת זיתוני" loading="lazy" /></li>
+        <li><img src="images/clients/teva-castel.png" width="700" height="265" alt="טבע קסטל" loading="lazy" /></li>
     </ul>
   </div>
 </section>
@@ -803,6 +808,13 @@
       var fc = e.target.parentNode.querySelector('figcaption'); if (fc) fc.style.display = 'none';
     }, true);
   }
+
+
+  // Client logos: duplicate the list so the marquee loops without a gap.
+  (function () {
+    var t = document.querySelector('.marquee-track'); if (!t) return;
+    Array.prototype.slice.call(t.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; c.querySelector('img').loading = 'eager'; t.appendChild(c); });
+  })();
 
   watchVideos(document);
 
