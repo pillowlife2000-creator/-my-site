@@ -52,10 +52,16 @@ window.SITE_MEDIA = {
     { src: 'media/reels/brodetsky.mp4', poster: 'media/reels/brodetsky.jpg', title: 'ברודצקי · By Goshen', row: 1 },
     { src: 'media/reels/asha-hotel.mp4', poster: 'media/reels/asha-hotel.jpg', title: 'ASHA', row: 1 },
     { src: 'media/reels/dream-nadlan.mp4', poster: 'media/reels/dream-nadlan.jpg', title: 'DREAM', row: 1 },
+    { src: 'media/reels/dream-tadmyenu.mp4', poster: 'media/reels/dream-tadmyenu.jpg', title: 'DREAM', row: 1 },
+    { src: 'media/reels/dream-bts.mp4', poster: 'media/reels/dream-bts.jpg', title: 'DREAM', row: 1 },
   ],
 
   // עוד סרטונים: הקטע התחתון, לא נדל״ן.
   extraVideos: [
+    { src: 'media/reels/base44.mp4', poster: 'media/reels/base44.jpg', title: 'Base44' },
+    { src: 'media/reels/zeyra-ring.mp4', poster: 'media/reels/zeyra-ring.jpg', title: 'ZÈYRA' },
+    { src: 'media/reels/zeyra-necklace.mp4', poster: 'media/reels/zeyra-necklace.jpg', title: 'ZÈYRA' },
+    { src: 'media/reels/vanilla.mp4', poster: 'media/reels/vanilla.jpg', title: 'תמצית וניל' },
     { src: 'media/reels/teva-castel.mp4', poster: 'media/reels/teva-castel.jpg', title: 'טבע קסטל' },
     { src: 'media/reels/smood-kikim.mp4', poster: 'media/reels/smood-kikim.jpg', title: 'Smood' },
     { src: 'media/reels/smood-kids.mp4', poster: 'media/reels/smood-kids.jpg', title: 'Smood' },
