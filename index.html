@@ -324,10 +324,12 @@
     .fly.static .fly-step:not(:first-child) { display: none; }
     .fly.static .fly-step h1 { font-size: clamp(1.7rem, 6vw, 3rem); line-height: 1.2; }
     @media (min-width: 900px) {
-      .fly.static .fly-stick { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: center; gap: 4rem; max-width: 1200px; margin: 0 auto; padding: 120px 2rem 4rem; min-height: 100svh; box-sizing: border-box; }
-      .fly.static .hero-media { width: 100%; max-height: calc(100svh - 190px); justify-self: end; }
-      .fly.static .fly-copy { order: -1; }
-      .fly.static .fly-step h1 { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+      .fly.static .fly-stick { position: relative; display: block; padding: 77px 0 0; max-width: none; margin: 0; min-height: 0; }
+      .fly.static .hero-media { width: 100%; max-height: none; height: calc(100svh - 77px); min-height: 520px; aspect-ratio: auto; border-radius: 0; }
+      .fly.static .hero-media .fly-poster { transform: scale(1.18); transform-origin: 100% 35%; }
+      .fly.static .fly-copy { position: absolute; left: 0; right: 0; top: 77px; bottom: 0; display: flex; align-items: center; padding: 0; background: linear-gradient(to left, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.6) 30%, rgba(8,8,8,0) 58%); }
+      .fly.static .fly-copy .wrap, .fly.static .fly-copy > * { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 2rem; box-sizing: border-box; }
+      .fly.static .fly-step h1 { font-size: clamp(2rem, 3.1vw, 3rem); max-width: 11ch; }
     }
     @media (max-width: 899px) {
       .fly.static .fly-stick { position: relative; padding: 77px 0 0; gap: 0; }
@@ -434,8 +436,7 @@
 <section class="fly" id="top" aria-label="סיור וירטואלי בפרויקט">
   <div class="fly-stick">
     <div class="hero-media">
-      <picture><source media="(max-width: 899px)" srcset="media/hero/poster-916.jpg" /><img class="fly-poster" id="flyPoster" src="media/hero/poster-34.jpg" width="1080" height="1440" alt="לוח קלאפר של DREAM על סט צילום" fetchpriority="high" /></picture>
-      <video id="heroLoop" class="hero-loop" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <picture><source media="(max-width: 899px)" srcset="media/hero/poster-916.jpg" /><img class="fly-poster" id="flyPoster" src="media/hero/poster-169.jpg" width="1920" height="1080" alt="לוח קלאפר של DREAM על סט צילום" fetchpriority="high" /></picture>
     </div>
     <video id="flyVideo" muted playsinline preload="none" aria-hidden="true" hidden></video>
     <div class="fly-copy">
@@ -924,26 +925,28 @@
   }
 
 
-  // Client logos: duplicate each row so the marquee loops without a gap.
+  // Client logos: repeat each row until each half is wider than the screen, so the loop never shows a gap.
   (function () {
-    document.querySelectorAll('.marquee-track').forEach(function (t) {
-      Array.prototype.slice.call(t.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; c.querySelector('img').loading = 'eager'; t.appendChild(c); });
-    });
+    var tracks = Array.prototype.slice.call(document.querySelectorAll('.marquee-track'));
+    tracks.forEach(function (t) { t._orig = Array.prototype.slice.call(t.children); });
+    function build() {
+      tracks.forEach(function (t) {
+        t.querySelectorAll('[aria-hidden]').forEach(function (n) { n.remove(); });
+        var base = t.scrollWidth || 1, vw = Math.max(window.innerWidth, 800);
+        var k = Math.max(1, Math.ceil((vw * 1.15) / base));   // sets per half
+        for (var i = 0; i < 2 * k - 1; i++) {
+          t._orig.forEach(function (li) {
+            var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+            var im = c.querySelector('img'); im.alt = ''; im.loading = 'eager'; t.appendChild(c);
+          });
+        }
+      });
+    }
+    build();
+    window.addEventListener('load', build);
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 250); });
   })();
 
-  // Hero background loop: the poster shows first, the short silent loop loads after the page is ready.
-  (function () {
-    var v = document.getElementById('heroLoop');
-    var cn = navigator.connection || {};
-    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches || cn.saveData || /(^|-)(2g|3g)$/.test(cn.effectiveType || '')) return;
-    function go() {
-      v.src = 'media/hero/loop-34.mp4';
-      v.addEventListener('loadeddata', function () { v.classList.add('ready'); v.play().catch(function () {}); }, { once: true });
-      v.load();
-    }
-    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!v.getAttribute('src')) return; if (es[0].isIntersecting) v.play().catch(function () {}); else v.pause(); }).observe(v);
-  })();
 
   // Video posters load only when the video is close to the screen.
   (function () {
