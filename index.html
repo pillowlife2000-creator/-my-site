@@ -108,6 +108,9 @@
     .feature video { display: block; width: 100%; height: auto; }
     .feature::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; width: 72px; height: 72px; border-top: 6px solid var(--teal); border-left: 6px solid var(--teal); pointer-events: none; }
     .head { text-align: center; }
+    .assembly { max-width: 960px; margin: 0 auto; }
+    .assembly video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 14px; box-shadow: 0 22px 46px -24px rgba(31,31,27,0.55); }
+    .assembly figcaption { margin-top: 0.8rem; text-align: center; font-weight: 600; }
     .svc-note { max-width: 720px; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
     .hero-loop { object-fit: cover; }
     .works-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
@@ -126,6 +129,9 @@
     .w-card p { margin: 0.6rem 0 0; font-weight: 600; font-size: 0.98rem; line-height: 1.3; direction: rtl; }
     .w-snd { position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(20,20,18,0.62); color: #fff; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(6px); }
     .w-snd[aria-pressed="true"] { background: var(--teal); }
+    .w-play { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 1.6rem; }
+    .w-play i { width: 52px; height: 52px; border-radius: 50%; background: rgba(20,20,18,0.6); display: flex; align-items: center; justify-content: center; padding-left: 3px; }
+    .w-media.stalled .w-play { display: flex; }
     .w-snd:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
     @media (min-width: 900px) { .works-rows { --h: 340px; gap: 1.8rem; } .w-track { gap: 1.1rem; } }
     @media (prefers-reduced-motion: reduce) { .w-marquee { overflow-x: auto; } .w-marquee .w-track { animation: none !important; } .w-card[aria-hidden] { display: none; } }
@@ -466,7 +472,10 @@
       <span class="eyebrow">התחדשות עירונית</span>
       <h2>מה הדיירים רואים באסיפה</h2>
     </div>
-    <div class="ba-wrap" id="baWrap"></div>
+    <figure class="assembly reveal">
+      <video controls playsinline preload="none" poster="media/reels/zeitouni-wide.jpg" aria-label="קבוצת זיתוני, סרטון לכנס דיירים"><source src="media/reels/zeitouni-wide.mp4" type="video/mp4" /></video>
+      <figcaption>קבוצת זיתוני · סרטון לכנס דיירים</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -763,6 +772,7 @@
         var li = el('li', { 'class': 'w-card' + (v.wide ? ' wide' : '') });
         if (clone) li.setAttribute('aria-hidden', 'true');
         li.innerHTML = '<div class="w-media"><video data-src="' + esc(v.src) + '" poster="' + esc(v.poster || '') + '" muted loop playsinline preload="none" aria-label="' + esc(v.title || '') + '"></video>'
+          + '<button type="button" class="w-play" aria-label="ניגון: ' + esc(v.title || '') + '"' + (clone ? ' tabindex="-1"' : '') + '><i class="fas fa-play"></i></button>'
           + '<button type="button" class="w-snd" aria-pressed="false" aria-label="הפעלת קול: ' + esc(v.title || '') + '"' + (clone ? ' tabindex="-1"' : '') + '><i class="fas fa-volume-xmark"></i></button></div>'
           + '<p>' + esc(v.title || '') + '</p>';
         return li;
@@ -778,12 +788,17 @@
       var wio = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           var v = e.target;
-          if (e.isIntersecting) { load(v); if (!worksReduce) v.play().catch(function () {}); }
+          if (e.isIntersecting) { load(v); if (!worksReduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.parentNode.classList.add('stalled'); }); } else v.parentNode.classList.add('stalled'); }
           else { v.pause(); if (!v.muted) setSound(v, false); }
         });
       }, { threshold: 0.35 });
       vids.forEach(function (v) { wio.observe(v); });
     } else { vids.forEach(function (v) { load(v); v.play().catch(function () {}); }); }
+    vids.forEach(function (v) { v.addEventListener('playing', function () { v.parentNode.classList.remove('stalled'); }); });
+    rows.addEventListener('click', function (e) {
+      var pl = e.target.closest('.w-play'); if (!pl) return;
+      var v = pl.parentNode.querySelector('video'); load(v); v.play().catch(function () {});
+    });
     function setSound(v, on) {
       var btn = v.parentNode.querySelector('.w-snd');
       v.muted = !on; btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -805,7 +820,7 @@
 
 
   // ── Before / after ──
-  var baWrap = document.getElementById('baWrap');
+  var baWrap = document.getElementById('baWrap'); if (!baWrap) M.beforeAfter = [];
   (M.beforeAfter || []).forEach(function (b) {
     var box = el('div', { 'class': 'reveal' });
     box.innerHTML = '<div class="ba"><img src="' + esc(b.before) + '" alt="לפני" loading="lazy" /><img class="after" src="' + esc(b.after) + '" alt="אחרי" loading="lazy" />'
@@ -818,7 +833,7 @@
     box.querySelector('input').addEventListener('input', function (e) { ba.style.setProperty('--pos', (100 - e.target.value) + '%'); });
     baWrap.appendChild(box);
   });
-  if (!(M.beforeAfter || []).length) document.getElementById('renewal').hidden = true;
+  if (baWrap && !(M.beforeAfter || []).length) document.getElementById('renewal').hidden = true;
 
   // ── Reels ──
   var reels = document.getElementById('reels');

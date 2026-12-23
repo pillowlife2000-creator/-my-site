@@ -45,7 +45,6 @@ window.SITE_MEDIA = {
   // שאר הסרטונים בתיקייה מופיעים מתחת לראשי, ונפתחים בלחיצה. אפשר להוסיף גם כאן ידנית:
   moreVideos: [
     { src: 'media/reels/asha-hotel.mp4', poster: 'media/reels/asha-hotel.jpg', title: 'ASHA', row: 0 },
-    { src: 'media/reels/zeitouni-wide.mp4', poster: 'media/reels/zeitouni-wide.jpg', title: 'קבוצת זיתוני', row: 0, wide: true },
     { src: 'media/reels/vida.mp4', poster: 'media/reels/vida.jpg', title: 'וידה', row: 0 },
     { src: 'media/reels/teva-castel.mp4', poster: 'media/reels/teva-castel.jpg', title: 'טבע קסטל', row: 0 },
     { src: 'media/reels/smood-kikim.mp4', poster: 'media/reels/smood-kikim.jpg', title: 'Smood', row: 0 },
