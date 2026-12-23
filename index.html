@@ -328,7 +328,13 @@
       .fly.static .fly-copy { order: -1; }
       .fly.static .fly-step h1 { font-size: clamp(2.4rem, 4vw, 3.6rem); }
     }
-    .fly.plain { height: auto; background: var(--white); }
+    @media (max-width: 899px) {
+      .fly.static .fly-stick { position: relative; padding: 77px 0 0; gap: 0; }
+      .fly.static .hero-media { width: 100%; aspect-ratio: auto; height: calc(100svh - 77px); min-height: 480px; border-radius: 0; }
+      .fly.static .hero-media .hero-loop { display: none; }
+      .fly.static .fly-copy { position: absolute; left: 0; right: 0; bottom: 0; padding: 6rem 0 1.6rem; background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.7) 55%, rgba(8,8,8,0) 100%); }
+    }
+        .fly.plain { height: auto; background: var(--white); }
     .fly.plain .fly-stick { position: static; height: auto; }
     .fly.plain .fly-poster, .fly.plain .fly-shade { display: none; }
     .fly.plain .fly-copy { position: static; padding: 10rem 0 6rem; }
@@ -427,7 +433,7 @@
 <section class="fly" id="top" aria-label="סיור וירטואלי בפרויקט">
   <div class="fly-stick">
     <div class="hero-media">
-      <img class="fly-poster" id="flyPoster" src="media/hero/poster-34.jpg" width="1080" height="1440" alt="לוח קלאפר של DREAM על סט צילום" fetchpriority="high" />
+      <picture><source media="(max-width: 899px)" srcset="media/hero/poster-916.jpg" /><img class="fly-poster" id="flyPoster" src="media/hero/poster-34.jpg" width="1080" height="1440" alt="לוח קלאפר של DREAM על סט צילום" fetchpriority="high" /></picture>
       <video id="heroLoop" class="hero-loop" muted loop playsinline preload="none" aria-hidden="true"></video>
     </div>
     <video id="flyVideo" muted playsinline preload="none" aria-hidden="true" hidden></video>
@@ -544,7 +550,7 @@
       <h2>טווחי מחירים</h2>
     </div>
     <div class="price-grid reveal">
-      <div class="price"><h3>פרסומת עד 30 שניות</h3><b dir="ltr">עד ₪4,900</b><small>+ מע״מ</small></div>
+      <div class="price"><h3>פרסומת עד 30 שניות</h3><b dir="ltr">₪2,000–4,900</b><small>+ מע״מ</small></div>
       <div class="price"><h3>פרסומת עד 60 שניות</h3><b dir="ltr">₪6,900–8,900</b><small>+ מע״מ</small></div>
       <div class="price"><h3>סרטון עד דקה וחצי</h3><b dir="ltr">₪9,500–12,500</b><small>+ מע״מ</small></div>
     </div>
