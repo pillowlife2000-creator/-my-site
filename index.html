@@ -311,8 +311,9 @@
     /* HERO: 3:4 picture with the copy beside/below it */
     .fly.static { height: auto; background: #0e0e0d; }
     .fly.static .fly-stick { position: static; height: auto; overflow: visible; display: grid; gap: 1.6rem; padding: 92px 0 2.6rem; justify-items: center; }
-    @media (max-width: 899px) { .fly.static .fly-stick { gap: 1rem; padding-top: 84px; padding-bottom: 2rem; } .fly.static .fly-step .eyebrow { margin-bottom: 0.5rem; } .fly.static .fly-step h1 { margin-bottom: 0.9rem; } .fly.static .hero-ctas .btn-ghost { display: none; } }
+    @media (max-width: 899px) { .fly.static .fly-stick { gap: 1rem; padding-top: 77px; padding-bottom: 2rem; } .fly.static .fly-copy .wrap { padding-inline: 1.2rem; } .fly.static .fly-step .eyebrow { margin-bottom: 0.5rem; } .fly.static .fly-step h1 { margin-bottom: 0.9rem; } .fly.static .hero-ctas .btn-ghost { display: none; } }
     .fly.static .hero-media { position: relative; width: min(calc(100% - 2.4rem), calc(46svh * 0.75)); aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: #000; }
+    @media (max-width: 899px) { .fly.static .hero-media { width: 100%; border-radius: 0; } }
     .fly.static .hero-media .fly-poster, .fly.static .hero-media .hero-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .fly.static .fly-shade, .fly.static .fly-hint, .fly.static .fly-bar { display: none; }
     .fly.static .fly-copy { position: static; width: 100%; }
@@ -801,7 +802,7 @@
     watchVideos(box);
   }
   // ── Works: two auto-rotating rows (opposite directions) of poster images. A tap opens that video in a player. ──
-  function buildWorks(rows, lists, sectionId) {
+  function buildWorks(rows, lists, sectionId, speed) {
     if (!rows || !lists.some(function (l) { return l.length; })) return;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById(sectionId).hidden = false; rows.hidden = false; // must be visible to measure widths
@@ -847,7 +848,7 @@
         lanes.forEach(function (l) {
           if (l.held) return;
           var w = W(l);
-          l.pos += l.dir * 0.065 * dt;
+          l.pos += l.dir * (speed || 0.065) * dt;
           if (l.pos >= 2 * w) l.pos -= w; else if (l.pos < w) l.pos += w;
           l.el.scrollLeft = l.pos;
         });
@@ -863,8 +864,8 @@
     var mo = document.getElementById('modal');
     new MutationObserver(function () { if (!mo.classList.contains('open')) rows.classList.remove('paused'); }).observe(mo, { attributes: true, attributeFilter: ['class'] });
   }
-  buildWorks(document.getElementById('worksRows'), [0, 1].map(function (ri) { return (M.moreVideos || []).filter(function (v) { return (v.row || 0) === ri; }); }), 'clients');
-  buildWorks(document.getElementById('moreRows'), [M.extraVideos || []], 'more-sec');
+  buildWorks(document.getElementById('worksRows'), [0, 1].map(function (ri) { return (M.moreVideos || []).filter(function (v) { return (v.row || 0) === ri; }); }), 'clients', 0.065);
+  buildWorks(document.getElementById('moreRows'), [M.extraVideos || []], 'more-sec', 0.11);
 
 
 
