@@ -1,0 +1,6 @@
+@font-face{font-family:"FA Lite";font-style:normal;font-weight:900;font-display:swap;src:url(fa-solid-lite.woff2) format("woff2")}
+@font-face{font-family:"FA Lite Brands";font-style:normal;font-weight:400;font-display:swap;src:url(fa-brands-lite.woff2) format("woff2")}
+.fas,.fab{display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased}
+.fas{font-family:"FA Lite";font-weight:900}
+.fab{font-family:"FA Lite Brands";font-weight:400}
+.fa-play:before{content:"\f04b"}.fa-volume-high:before{content:"\f028"}.fa-volume-xmark:before{content:"\f6a9"}.fa-arrow-left:before{content:"\f060"}.fa-plane:before{content:"\f072"}.fa-people-group:before{content:"\e533"}.fa-film:before{content:"\f008"}.fa-chevron-right:before{content:"\f054"}.fa-chevron-left:before{content:"\f053"}.fa-whatsapp:before{content:"\f232"}.fa-instagram:before{content:"\f16d"}
