@@ -17,7 +17,7 @@
   <script src="tracking.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="assets/fa-lite.css" />
   <style>
     :root {
@@ -28,7 +28,7 @@
       --white: #ffffff;
       --teal: #17a398;
       --teal-d: #0e7f76;
-      --sans: 'Heebo', Arial, sans-serif;
+      --sans: 'Rubik', 'Heebo', Arial, sans-serif;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -130,6 +130,24 @@
     .works-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
     .works-rows { --h: 250px; display: grid; gap: 1.2rem; margin-top: 0.5rem; }
     .w-marquee { direction: ltr; overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0 0.2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    /* Premium pass (from outside review) */
+    body { font-size: 1.06rem; }
+    .eyebrow { font-size: 1rem; font-weight: 600; }
+    .lead, .head .lead { font-size: 1.2rem; }
+    .clients-strip { padding: 4rem 0 3rem; }
+    .clients-strip h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); margin-bottom: 2rem; }
+    .marquee-track li { width: 230px; height: 104px; }
+    .marquee-track img { max-width: 200px; max-height: 86px; }
+    .marquee-track { gap: 4rem; }
+    @media (max-width: 600px) { .clients-strip h2 { font-size: 1.25rem; } .marquee-track li { width: 170px; height: 76px; } .marquee-track img { max-width: 148px; max-height: 64px; } .marquee-track { gap: 2.6rem; } }
+    .intro-sec { padding: 0 0 1.5rem; }
+    .works-sec { padding-top: 2.5rem; }
+    .works-sec .head h2::after { content: ''; display: block; width: 90px; height: 3px; margin: 1.1rem auto 0; background: linear-gradient(90deg, transparent, var(--teal), transparent); }
+    .faq summary { font-size: 1.4rem; font-weight: 600; min-height: 64px; justify-content: flex-start; gap: 1.1rem; }
+    .faq summary::after { order: -1; font-size: 1.7rem; line-height: 1; }
+    .faq details p { font-size: 1.1rem; }
+    .contact-side h2 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.12; }
+    .contact-side p { font-size: 1.2rem; }
     /* Straight corners everywhere (professional, flat) */
     .w-media, .assembly video, .modal .vplayer, .ba, .ba-tag, .svc, form, form input, form select, .success, .btn, .explainer, .skip, .motion-toggle, .hero-media, .hero-media img, .feature, .work, .brands figure, .more-videos figure { border-radius: 0 !important; }
     /* On desktop the carousel shows only the videos, no company logos beneath */
