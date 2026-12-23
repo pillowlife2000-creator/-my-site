@@ -123,6 +123,7 @@
     @media (max-width: 700px) { .services { grid-template-columns: 1fr; } }
     .svc-note { max-width: 720px; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
     .hero-loop { object-fit: cover; }
+    #more-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
     .works-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
     .works-rows { --h: 250px; display: grid; gap: 1.2rem; margin-top: 0.5rem; }
     .w-marquee { direction: ltr; overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0 0.2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
@@ -546,6 +547,15 @@
   </div>
 </section>
 
+<section class="sec" id="more-sec" hidden>
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>עוד סרטונים</h2>
+    </div>
+  </div>
+  <div class="works-rows" id="moreRows"></div>
+</section>
+
 <section class="sec" id="contact">
   <div class="wrap contact">
     <div class="contact-side reveal">
@@ -751,13 +761,11 @@
     watchVideos(box);
   }
   // ── Works: two auto-rotating rows (opposite directions) of poster images. A tap opens that video in a player. ──
-  function buildWorks() {
-    var rows = document.getElementById('worksRows'), list = M.moreVideos || [];
-    if (!list.length) return;
+  function buildWorks(rows, lists, sectionId) {
+    if (!rows || !lists.some(function (l) { return l.length; })) return;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('clients').hidden = false; rows.hidden = false; // must be visible to measure widths
-    [0, 1].forEach(function (ri) {
-      var mine = list.filter(function (v) { return (v.row || 0) === ri; });
+    document.getElementById(sectionId).hidden = false; rows.hidden = false; // must be visible to measure widths
+    lists.forEach(function (mine, ri) {
       if (!mine.length) return;
       var wrap = el('div', { 'class': 'w-marquee ' + (ri === 0 ? 'l' : 'r') }), track = el('div', { 'class': 'w-track' });
       function card(v, clone) {
@@ -775,7 +783,6 @@
       if (!still) { var copies = 2 + Math.ceil(Math.max(window.innerWidth, 1200) / W); for (var k = 0; k < copies; k++) mine.forEach(function (v) { track.appendChild(card(v, true)); }); }
       wrap._W = W;
     });
-    rows.hidden = false; document.getElementById('clients').hidden = false;
     // Auto-scroll (left row moves one way, right row the other). A finger or mouse drag moves it by hand; it resumes afterwards.
     var lanes = Array.prototype.slice.call(rows.querySelectorAll('.w-marquee')).map(function (w, i) { return { el: w, dir: i === 0 ? 1 : -1, pos: 0, held: false, t: 0 }; });
     function W(l) { return l.el._W || 1; }
@@ -816,7 +823,8 @@
     var mo = document.getElementById('modal');
     new MutationObserver(function () { if (!mo.classList.contains('open')) rows.classList.remove('paused'); }).observe(mo, { attributes: true, attributeFilter: ['class'] });
   }
-  buildWorks();
+  buildWorks(document.getElementById('worksRows'), [0, 1].map(function (ri) { return (M.moreVideos || []).filter(function (v) { return (v.row || 0) === ri; }); }), 'clients');
+  buildWorks(document.getElementById('moreRows'), [M.extraVideos || []], 'more-sec');
 
 
 
