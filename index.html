@@ -1060,7 +1060,16 @@
     try { utm = sessionStorage.getItem('utm') || ''; } catch (err) {}
     const businessType = [role, company, 'תקציב: ' + budget, utm && 'utm: ' + utm].filter(Boolean).join(' | ');
     // Save the lead, but never block the WhatsApp message on it.
-    try { const db = await getDb(); await db.from('leads').insert({ name, phone, business_type: businessType }); } catch (err) {}
+    // 1) Save the lead in the database. 2) Email it (and store it in the forms inbox) when LEAD_EMAIL_ENDPOINT is set in tracking.js.
+    const saveDb = (async function () { try { const db = await getDb(); await db.from('leads').insert({ name, phone, business_type: businessType }); } catch (err) {} })();
+    const sendMail = (async function () {
+      if (!window.LEAD_EMAIL_ENDPOINT) return;
+      try {
+        await fetch(window.LEAD_EMAIL_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ subject: 'פנייה חדשה מהאתר: ' + name + ' (' + company + ')', name: name, phone: phone, company: company, role: role, budget: budget, source: utm || 'ישיר', page: location.href }) });
+      } catch (err) {}
+    })();
+    await Promise.race([Promise.all([saveDb, sendMail]), new Promise(function (r) { setTimeout(r, 2500); })]);
     const msg = ['שלום שליו,', 'פניתי דרך האתר של DREAM ואשמח להצעה לפרויקט.', '', 'שם: ' + name, 'חברה: ' + company, 'תחום: ' + role.replace('נדלן – ', ''), 'תקציב: ' + budget, 'טלפון: ' + phone, '', 'תודה!'].join('\n');
     const wa = 'https://api.whatsapp.com/send?phone=972503838810&text=' + encodeURIComponent(msg);
     window.trackLead?.(role);
