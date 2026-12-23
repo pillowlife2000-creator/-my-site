@@ -734,7 +734,7 @@
         + '<img src="media/yt/' + esc(item.id) + '.jpg" alt="' + esc(item.title || '') + '" width="' + (item.wide ? 960 : 405) + '" height="' + (item.wide ? 540 : 720) + '" loading="lazy" /><i class="fas fa-play"></i></button>'
         + (item.title ? '<figcaption>' + esc(item.title) + '</figcaption>' : '');
     } else {
-      f.innerHTML = '<video src="' + esc(item.src) + (extra ? '' : '#t=0.1') + '" controls playsinline preload="' + (extra ? 'none' : 'metadata') + '"></video>' + (item.title ? '<figcaption>' + esc(item.title) + '</figcaption>' : '');
+      f.innerHTML = '<video src="' + esc(item.src) + '"' + (item.poster ? ' poster="' + esc(item.poster) + '"' : '') + ' controls playsinline preload="none"></video>' + (item.title ? '<figcaption>' + esc(item.title) + '</figcaption>' : '');
     }
     wrap.appendChild(f); wrap.hidden = false; document.getElementById('clients').hidden = false;
     if (extra && !document.getElementById('moreBtn')) {
