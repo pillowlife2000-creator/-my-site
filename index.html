@@ -825,7 +825,7 @@
         if (clone) c.setAttribute('aria-hidden', 'true');
         c.innerHTML = '<div class="w-media"><img src="' + esc(v.poster) + '" alt="' + (clone ? '' : esc(v.title || '')) + '" width="' + (v.wide ? 1280 : 405) + '" height="720" ' + (clone ? '' : 'loading="lazy" ') + 'decoding="async" />'
           + '<button type="button" class="w-play" data-src="' + esc(v.src) + '" aria-label="ניגון: ' + esc(v.title || '') + '"' + (clone ? ' tabindex="-1"' : '') + '><i class="fas fa-play"></i></button></div>'
-          + (v.logo ? '<p class="w-logo"><img src="' + esc(v.logo) + '" alt="' + (clone ? '' : esc(v.title || '')) + '" height="34" decoding="async" /></p>' + (v.sub ? '<p class="w-sub">' + esc(v.sub) + '</p>' : '') : '<p>' + esc(v.title || '') + '</p>');
+          + (v.nocap ? '' : v.logo ? '<p class="w-logo"><img src="' + esc(v.logo) + '" alt="' + (clone ? '' : esc(v.title || '')) + '" height="34" decoding="async" /></p>' + (v.sub ? '<p class="w-sub">' + esc(v.sub) + '</p>' : '') : '<p>' + esc(v.title || '') + '</p>');
         return c;
       }
       mine.forEach(function (v) { track.appendChild(card(v, false)); });
