@@ -578,7 +578,7 @@
       </details>
       <details>
         <summary>יש לנו כנס דיירים או השקה בתאריך קבוע. אפשר להספיק?</summary>
-        <p>ספרו לנו את התאריך כבר בהודעה הראשונה. נגיד לכם בכנות אם אפשר, ומה ריאלי להכין בזמן.</p>
+        <p>ספרו לנו על הפרויקט ומתי צריך את החומר. נגיד לכם בכנות אם אפשר, ומה ריאלי להכין בזמן. <a href="https://api.whatsapp.com/send?phone=972503838810&text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%9C%D7%99%D7%95%2C%20%D7%99%D7%A9%20%D7%9C%D7%A0%D7%95%20%D7%9B%D7%A0%D7%A1%20%D7%93%D7%99%D7%99%D7%A8%D7%99%D7%9D%20%D7%90%D7%95%20%D7%94%D7%A9%D7%A7%D7%94%20%D7%91%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%A7%D7%91%D7%95%D7%A2" target="_blank" rel="noopener" style="color:var(--teal-d);font-weight:600">כתבו לנו בוואטסאפ</a></p>
       </details>
     </div>
   </div>
@@ -1020,7 +1020,7 @@
     const businessType = [role, company, 'תקציב: ' + budget, utm && 'utm: ' + utm].filter(Boolean).join(' | ');
     // Save the lead, but never block the WhatsApp message on it.
     try { const db = await getDb(); await db.from('leads').insert({ name, phone, business_type: businessType }); } catch (err) {}
-    const msg = 'שלום, שמי ' + name + ' מ' + company + ' (' + role.replace('נדלן – ', '') + '). התקציב שלנו: ' + budget + '. הטלפון שלי: ' + phone + '. אשמח להצעה לפרויקט.';
+    const msg = ['שלום שליו,', 'פניתי דרך האתר של DREAM ואשמח להצעה לפרויקט.', '', 'שם: ' + name, 'חברה: ' + company, 'תחום: ' + role.replace('נדלן – ', ''), 'תקציב: ' + budget, 'טלפון: ' + phone, '', 'תודה!'].join('\n');
     const wa = 'https://api.whatsapp.com/send?phone=972503838810&text=' + encodeURIComponent(msg);
     window.trackLead?.(role);
     document.getElementById('leadForm').style.display = 'none';
