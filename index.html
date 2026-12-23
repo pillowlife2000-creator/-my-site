@@ -93,6 +93,7 @@
     .client-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; max-width: 900px; margin: 0 auto; list-style: none; }
     .client-tiles li { background: #fff; border: 1px solid var(--line); border-radius: 6px; height: 96px; display: flex; align-items: center; justify-content: center; padding: 0.8rem 1rem; }
     .client-tiles span { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+    .client-tiles li.dark { padding: 0; overflow: hidden; border-color: transparent; }
     .client-tiles img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; }
     @media (max-width: 600px) { .client-tiles { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .client-tiles li { height: 84px; } .client-tiles span { font-size: 1.05rem; } }
     .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.4rem 0; background: var(--soft); }
@@ -404,6 +405,7 @@
       <li><img src="images/clients/top-sharon.png" width="354" height="532" alt="TOP במרחבי השרון" loading="lazy" /></li>
       <li><img src="images/clients/smood.png" width="700" height="188" alt="סמוד" loading="lazy" /></li>
       <li><img src="images/clients/psagot.png" width="423" height="450" alt="פסגות" loading="lazy" /></li>
+      <li class="dark" style="background:#030303"><img src="images/clients/yechida.jpg" width="435" height="435" alt="היחידה הארצית לחקירות וביטחון" loading="lazy" /></li>
       <li><span>ברודצקי</span></li>
       <li><span>בי גושן</span></li>
       <li><img src="images/clients/asha.png" width="700" height="382" alt="אשא" loading="lazy" /></li>
