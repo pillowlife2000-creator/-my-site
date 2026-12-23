@@ -51,7 +51,7 @@ window.SITE_MEDIA = {
     { type: 'youtube', id: 'VfnSJ_C6uX8', title: 'וידה' },
     { type: 'youtube', id: 'j1OGZ7FskdY', title: 'DREAM' },
     { type: 'youtube', id: '-Kaam9-ZiDs', title: 'DREAM' },
-    { type: 'youtube', id: 'snsi7x1d80s', title: 'ברודצקי · Bi Goshen' },
+    { type: 'youtube', id: 'snsi7x1d80s', title: 'ברודצקי · By Goshen' },
     { src: 'media/reels/teva-castel.mp4', poster: 'media/reels/teva-castel.jpg', title: 'טבע קסטל' },
     { src: 'media/reels/smood-kikim.mp4', poster: 'media/reels/smood-kikim.jpg', title: 'סמוד' },
     { src: 'media/reels/smood-kids.mp4', poster: 'media/reels/smood-kids.jpg', title: 'סמוד' },
