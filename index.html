@@ -132,6 +132,19 @@
     .works-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
     .works-rows { --h: 250px; display: grid; gap: 1.2rem; margin-top: 0.5rem; }
     .w-marquee { direction: ltr; overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0 0.2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    /* Straight corners everywhere (professional, flat) */
+    .w-media, .assembly video, .modal .vplayer, .ba, .ba-tag, .svc, form, form input, form select, .success, .btn, .explainer, .skip, .motion-toggle, .hero-media, .hero-media img, .feature, .work, .brands figure, .more-videos figure { border-radius: 0 !important; }
+    /* On desktop the carousel shows only the videos, no company logos beneath */
+    @media (min-width: 900px) { .w-card p, .w-card p.w-logo, .w-card p.w-sub { display: none !important; } }
+    /* Accessibility */
+    .skip { position: absolute; top: -60px; inset-inline-start: 8px; z-index: 300; background: #0b0b0a; color: #fff; padding: 0.8rem 1.2rem; border-radius: 4px; font-weight: 600; text-decoration: none; }
+    .skip:focus { top: 8px; outline: 3px solid var(--teal); }
+    a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, video:focus-visible { outline: 3px solid var(--teal-d); outline-offset: 3px; }
+    .fly a:focus-visible, .fly button:focus-visible, .modal button:focus-visible { outline-color: #fff; }
+    #main:focus { outline: none; }
+    .motion-toggle { display: block; margin: 0.8rem auto 0; min-height: 44px; padding: 0.5rem 1.1rem; background: transparent; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+    .motion-toggle:hover { color: var(--ink); border-color: var(--ink); }
+    .paused-all .marquee-track { animation-play-state: paused; }
     .w-marquee::-webkit-scrollbar { display: none; }
     .w-marquee.fit { overflow: hidden; }
     .w-marquee.fit .w-track { justify-content: center; width: 100%; }
@@ -421,8 +434,9 @@
   </style>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
 
-<nav id="nav">
+<nav id="nav" aria-label="ניווט ראשי">
   <div class="wrap nav-in">
     <a href="#top" class="brand"><img src="images/logo.png" alt="Dream Production" width="385" height="144" /></a>
     <ul class="nav-links">
@@ -435,7 +449,8 @@
   </div>
 </nav>
 
-<section class="fly" id="top" aria-label="סיור וירטואלי בפרויקט">
+<main id="main" tabindex="-1">
+<section class="fly" id="top" aria-label="פתיח">
   <div class="fly-stick">
     <div class="hero-media">
       <picture><source media="(max-width: 899px)" srcset="media/hero/poster-916.jpg" /><img class="fly-poster" id="flyPoster" src="media/hero/poster-169.jpg" width="1920" height="1080" alt="לוח קלאפר של DREAM על סט צילום" fetchpriority="high" /></picture>
@@ -643,7 +658,7 @@
         <p id="formErr" role="alert" style="display:none;color:#b3261e;margin-top:0.7rem">משהו השתבש. נסו שוב, או כתבו לנו בוואטסאפ.</p>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.9rem">הפרטים ישמשו רק כדי לחזור אליכם. בשליחת הטופס אתם מאשרים שניצור איתכם קשר. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
-      <div class="success" id="success">
+      <div class="success" id="success" role="status" aria-live="polite">
         <h3>הפנייה התקבלה</h3>
         <p>פותחים עבורכם וואטסאפ עם ההודעה. אם לא נפתח, לחצו כאן:</p>
         <p><a id="waBtn" class="btn btn-solid" href="#" target="_blank" rel="noopener">המשך לוואטסאפ</a></p>
@@ -663,10 +678,12 @@
   <p class="more-cta"><a class="btn btn-solid" href="#contact">קבלו הצעה לפרויקט</a></p>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <span class="f-brand">Dream<span>.</span> Production</span>
-    <span>© 2026 · שליו רביבו · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a> · <a href="accessibility.html" style="color:inherit">הצהרת נגישות</a></span>
+    <span>© 2026 · שליו רביבו · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a> · <a href="terms.html" style="color:inherit">תקנון ותנאי שימוש</a> · <a href="accessibility.html" style="color:inherit">הצהרת נגישות</a></span>
   </div>
 </footer>
 
@@ -674,7 +691,7 @@
 
 <div class="sticky"><a href="#contact" class="btn btn-solid">קבלו הצעה לפרויקט</a></div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="נגן וידאו">
   <button class="modal-x" id="modalX" aria-label="סגירה">&times;</button>
   <div id="modalBody"></div>
 </div>
@@ -859,7 +876,7 @@
     var last = 0;
     function tick(now) {
       var dt = Math.min(now - last, 64); last = now;
-      if (!still && !rows.classList.contains('paused') && !document.hidden) {
+      if (!still && !rows.classList.contains('paused') && !rows.classList.contains('user-paused') && !document.hidden) {
         lanes.forEach(function (l) {
           if (l.held) return;
           var w = W(l);
@@ -970,13 +987,32 @@
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
   document.querySelectorAll('.reveal').forEach(function (e) { io ? io.observe(e) : e.classList.add('in'); });
 
+  // ── Pause control for moving content (WCAG 2.2.2) ──
+  (function () {
+    function mk(after, label, on, off) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'motion-toggle'; b.setAttribute('aria-pressed', 'false'); b.textContent = label;
+      b.addEventListener('click', function () { var p = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(p)); b.textContent = p ? 'הפעלת תנועה' : label; (p ? on : off)(); });
+      after.parentNode.insertBefore(b, after.nextSibling);
+    }
+    var strip = document.getElementById('clientMarquee');
+    if (strip) mk(strip, 'השהיית תנועה', function () { strip.classList.add('paused-all'); }, function () { strip.classList.remove('paused-all'); });
+    ['worksRows', 'moreRows'].forEach(function (id) {
+      var r = document.getElementById(id); if (!r || !r.querySelector('.w-marquee:not(.fit)')) return;
+      mk(r, 'השהיית תנועה', function () { r.classList.add('user-paused'); }, function () { r.classList.remove('user-paused'); });
+    });
+  })();
+
   // ── Lightbox ──
   var modal = document.getElementById('modal'), mbody = document.getElementById('modalBody');
-  function openModal(html) { mbody.innerHTML = html; modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function closeModal() { modal.classList.remove('open'); mbody.innerHTML = ''; document.body.style.overflow = ''; }
+  var lastFocus = null;
+  function openModal(html) { lastFocus = document.activeElement; mbody.innerHTML = html; modal.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('modalX').focus(); }
+  function closeModal() { var was = modal.classList.contains('open'); modal.classList.remove('open'); mbody.innerHTML = ''; document.body.style.overflow = ''; if (was && lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus(); }
   document.getElementById('modalX').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Tab' && modal.classList.contains('open')) { var f = modal.querySelectorAll('button, video'); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
 
   // ── Remember the campaign that brought the visitor (UTM) for the lead form ──
   (function () {
