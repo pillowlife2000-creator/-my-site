@@ -44,17 +44,17 @@ window.SITE_MEDIA = {
   featured: '',
   // שאר הסרטונים בתיקייה מופיעים מתחת לראשי, ונפתחים בלחיצה. אפשר להוסיף גם כאן ידנית:
   moreVideos: [
-    { src: 'media/reels/asha-hotel.mp4', poster: 'media/reels/asha-hotel.jpg', title: 'ASHA', row: 0 },
     { src: 'media/reels/vida.mp4', poster: 'media/reels/vida.jpg', title: 'וידה', row: 0 },
-    { src: 'media/reels/teva-castel.mp4', poster: 'media/reels/teva-castel.jpg', title: 'טבע קסטל', row: 0 },
-    { src: 'media/reels/smood-kikim.mp4', poster: 'media/reels/smood-kikim.jpg', title: 'Smood', row: 0 },
-    { src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg', title: 'DREAM', row: 0 },
-    { src: 'media/reels/brodetsky.mp4', poster: 'media/reels/brodetsky.jpg', title: 'ברודצקי · By Goshen', row: 1 },
-    { src: 'media/reels/asha-group.mp4', poster: 'media/reels/asha-group.jpg', title: 'קבוצת מוש', row: 1 },
-    { src: 'media/reels/sharon.mp4', poster: 'media/reels/sharon.jpg', title: 'במרחבי השרון', row: 1 },
-    { src: 'media/reels/eshkol-sirkin.mp4', poster: 'media/reels/eshkol-sirkin.jpg', title: 'אשכול מגורים', row: 1 },
-    { src: 'media/reels/smood-kids.mp4', poster: 'media/reels/smood-kids.jpg', title: 'Smood', row: 1 },
+    { src: 'media/reels/brodetsky.mp4', poster: 'media/reels/brodetsky.jpg', title: 'ברודצקי · By Goshen', row: 0 },
+    { src: 'media/reels/eshkol-sirkin.mp4', poster: 'media/reels/eshkol-sirkin.jpg', title: 'אשכול מגורים', row: 0 },
+    { src: 'media/reels/sharon.mp4', poster: 'media/reels/sharon.jpg', title: 'במרחבי השרון', row: 0 },
+    { src: 'media/reels/asha-group.mp4', poster: 'media/reels/asha-group.jpg', title: 'קבוצת מוש', row: 0 },
+    { src: 'media/reels/asha-hotel.mp4', poster: 'media/reels/asha-hotel.jpg', title: 'ASHA', row: 0 },
+    { src: 'media/reels/teva-castel.mp4', poster: 'media/reels/teva-castel.jpg', title: 'טבע קסטל', row: 1 },
+    { src: 'media/reels/smood-kikim.mp4', poster: 'media/reels/smood-kikim.jpg', title: 'Smood', row: 1 },
     { src: 'media/reels/dream-nadlan.mp4', poster: 'media/reels/dream-nadlan.jpg', title: 'DREAM', row: 1 },
+    { src: 'media/reels/smood-kids.mp4', poster: 'media/reels/smood-kids.jpg', title: 'Smood', row: 1 },
+    { src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg', title: 'DREAM', row: 1 },
   ],
 
   // לפני ואחרי. אפשר להוסיף עוד זוגות.
