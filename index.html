@@ -41,7 +41,7 @@
     .sec { padding: 6.5rem 0; }
     .soft { background: var(--soft); }
     .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; color: var(--teal-d); margin-bottom: 1rem; }
-    .eyebrow::before { content: ''; width: 22px; height: 3px; background: var(--teal); }
+    .eyebrow::before { content: none; }
     h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
     h2 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); margin-bottom: 1rem; }
     .lead { font-size: 1.1rem; color: var(--muted); max-width: 620px; }
@@ -580,13 +580,14 @@
           <div class="err" id="phoneErr">נא להזין מספר טלפון תקין</div>
         </div>
         <div class="field">
-          <label for="company">חברה (לא חובה)</label>
+          <label for="company">חברה</label>
           <input id="company" type="text" autocomplete="organization" />
+          <div class="err" id="companyErr">נא להזין שם חברה</div>
         </div>
         <div class="field">
-          <label for="role">סוג פעילות (לא חובה)</label>
+          <label for="role">סוג פעילות</label>
           <select id="role">
-            <option value="">בחרו (לא חובה)</option>
+            <option value="">בחרו</option>
             <option value="נדלן – יזם התחדשות עירונית">יזם התחדשות עירונית</option>
             <option value="נדלן – יזם / חברת בנייה">יזם / חברת בנייה</option>
             <option value="נדלן – משרד שיווק">משרד שיווק נדל״ן</option>
@@ -595,6 +596,17 @@
           </select>
           <div class="err" id="roleErr">נא לבחור סוג פעילות</div>
         </div>
+        <div class="field">
+          <label for="budget">מה התקציב שלכם?</label>
+          <select id="budget">
+            <option value="">בחרו</option>
+            <option value="עד ₪5,000">עד ₪5,000</option>
+            <option value="₪5,000–15,000">₪5,000–15,000</option>
+            <option value="₪15,000–40,000">₪15,000–40,000</option>
+            <option value="מעל ₪40,000">מעל ₪40,000</option>
+          </select>
+          <div class="err" id="budgetErr">נא לבחור תקציב</div>
+        </div>
         <button class="btn btn-solid" type="submit" id="submitBtn">קבלו הצעה</button>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.7rem">נחזור אליכם בימי עבודה · ללא התחייבות</p>
         <p id="formErr" role="alert" style="display:none;color:#b3261e;margin-top:0.7rem">משהו השתבש. נסו שוב, או כתבו לנו בוואטסאפ.</p>
@@ -602,7 +614,8 @@
       </form>
       <div class="success" id="success">
         <h3>הפנייה התקבלה</h3>
-        <p>קיבלנו. נחזור אליכם בימי עבודה.</p>
+        <p>פותחים עבורכם וואטסאפ עם ההודעה. אם לא נפתח, לחצו כאן:</p>
+        <p><a id="waBtn" class="btn btn-solid" href="#" target="_blank" rel="noopener">המשך לוואטסאפ</a></p>
       </div>
     </div>
   </div>
@@ -949,23 +962,31 @@
     const phone = document.getElementById('phone').value.trim();
     const company = document.getElementById('company').value.trim();
     const role = document.getElementById('role').value;
+    const budget = document.getElementById('budget').value;
     const btn = document.getElementById('submitBtn');
 
-    ['nameErr', 'phoneErr', 'roleErr'].forEach(id => document.getElementById(id).style.display = 'none');
+    ['nameErr', 'phoneErr', 'companyErr', 'roleErr', 'budgetErr'].forEach(id => document.getElementById(id).style.display = 'none');
     let valid = true;
     if (name.length < 2)                     { document.getElementById('nameErr').style.display = 'block'; valid = false; }
     if (phone.replace(/\D/g, '').length < 9) { document.getElementById('phoneErr').style.display = 'block'; valid = false; }
+    if (company.length < 2)                  { document.getElementById('companyErr').style.display = 'block'; valid = false; }
+    if (!role)                               { document.getElementById('roleErr').style.display = 'block'; valid = false; }
+    if (!budget)                             { document.getElementById('budgetErr').style.display = 'block'; valid = false; }
     if (!valid) return;
 
     btn.disabled = true; btn.textContent = 'שולחים…';
     let utm = '';
     try { utm = sessionStorage.getItem('utm') || ''; } catch (err) {}
-    const businessType = [role, company, utm && 'utm: ' + utm].filter(Boolean).join(' | ');
-    let error = null; try { const db = await getDb(); ({ error } = await db.from('leads').insert({ name, phone, business_type: businessType })); } catch (err) { error = err; }
-    if (error) { btn.disabled = false; btn.textContent = 'קבלו הצעה'; var fe=document.getElementById('formErr'); fe.style.display='block'; return; }
+    const businessType = [role, company, 'תקציב: ' + budget, utm && 'utm: ' + utm].filter(Boolean).join(' | ');
+    // Save the lead, but never block the WhatsApp message on it.
+    try { const db = await getDb(); await db.from('leads').insert({ name, phone, business_type: businessType }); } catch (err) {}
+    const msg = 'שלום, שמי ' + name + ' מ' + company + ' (' + role.replace('נדלן – ', '') + '). התקציב שלנו: ' + budget + '. הטלפון שלי: ' + phone + '. אשמח להצעה לפרויקט.';
+    const wa = 'https://api.whatsapp.com/send?phone=972503838810&text=' + encodeURIComponent(msg);
     window.trackLead?.(role);
     document.getElementById('leadForm').style.display = 'none';
     document.getElementById('success').style.display = 'block';
+    document.getElementById('waBtn').href = wa;
+    setTimeout(function () { window.location.href = wa; }, 700);
   });
 </script>
 </body>
