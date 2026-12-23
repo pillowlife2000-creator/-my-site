@@ -17,8 +17,8 @@
   <script src="tracking.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/fa-lite.css" />
   <style>
     :root {
       --ink: #1f1f1b;
@@ -108,33 +108,27 @@
     .feature video { display: block; width: 100%; height: auto; }
     .feature::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; width: 72px; height: 72px; border-top: 6px solid var(--teal); border-left: 6px solid var(--teal); pointer-events: none; }
     .head { text-align: center; }
+    .head .lead { max-width: 680px; margin: 1rem auto 0; color: var(--muted); font-size: 1.1rem; line-height: 1.7; }
     .assembly { max-width: 960px; margin: 0 auto; }
     .assembly video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 14px; box-shadow: 0 22px 46px -24px rgba(31,31,27,0.55); }
     .assembly figcaption { margin-top: 0.8rem; text-align: center; font-weight: 600; }
     .svc-note { max-width: 720px; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
     .hero-loop { object-fit: cover; }
     .works-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
-    .works-rows { --h: 220px; display: grid; gap: 1.4rem; margin-top: 0.5rem; }
-    .w-marquee { direction: ltr; overflow: hidden; padding: 0.3rem 0 0.2rem; }
-    .w-track { display: flex; align-items: flex-start; gap: 0.8rem; width: max-content; list-style: none; padding: 0 0.4rem; margin: 0; }
-    .w-marquee.l .w-track { animation: w-left 80s linear infinite; }
-    .w-marquee.r .w-track { animation: w-right 80s linear infinite; }
-    .w-marquee:hover .w-track, .works-rows.paused .w-track { animation-play-state: paused; }
-    @keyframes w-left { to { transform: translateX(-50%); } }
-    @keyframes w-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-    .w-card { flex: none; width: calc(var(--h) * 9 / 16); text-align: center; }
+    .works-rows { --h: 250px; display: grid; gap: 1.4rem; margin-top: 0.5rem; }
+    .w-strip { direction: rtl; display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 0.3rem 1.2rem 0.6rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .w-strip::-webkit-scrollbar { display: none; }
+    .w-strip::before, .w-strip::after { content: ''; flex: none; width: 0.4rem; }
+    .w-card { flex: none; width: calc(var(--h) * 9 / 16); text-align: center; scroll-snap-align: start; }
     .w-card.wide { width: calc(var(--h) * 16 / 9); }
-    .w-media { position: relative; height: var(--h); border-radius: 14px; overflow: hidden; background: var(--ink); box-shadow: 0 14px 30px -16px rgba(31,31,27,0.5); }
-    .w-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .w-card p { margin: 0.6rem 0 0; font-weight: 600; font-size: 0.98rem; line-height: 1.3; direction: rtl; }
-    .w-snd { position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(20,20,18,0.62); color: #fff; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(6px); }
-    .w-snd[aria-pressed="true"] { background: var(--teal); }
-    .w-play { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 1.6rem; }
-    .w-play i { width: 52px; height: 52px; border-radius: 50%; background: rgba(20,20,18,0.6); display: flex; align-items: center; justify-content: center; padding-left: 3px; }
-    .w-media.stalled .w-play { display: flex; }
-    .w-snd:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-    @media (min-width: 900px) { .works-rows { --h: 340px; gap: 1.8rem; } .w-track { gap: 1.1rem; } }
-    @media (prefers-reduced-motion: reduce) { .w-marquee { overflow-x: auto; } .w-marquee .w-track { animation: none !important; } .w-card[aria-hidden] { display: none; } }
+    .w-media { position: relative; height: var(--h); border-radius: 14px; overflow: hidden; background: #e9e8e4; box-shadow: 0 14px 30px -16px rgba(31,31,27,0.5); }
+    .w-media img, .w-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .w-card p { margin: 0.6rem 0 0; font-weight: 600; font-size: 0.98rem; line-height: 1.3; }
+    .w-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: linear-gradient(0deg, rgba(20,20,18,0.28), transparent 45%); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .w-play i { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.92); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; padding-left: 3px; box-shadow: 0 6px 22px rgba(0,0,0,0.3); }
+    .w-play:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+    .w-hint { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0.2rem 0 0; }
+    @media (min-width: 900px) { .works-rows { --h: 340px; gap: 1.8rem; } .w-strip { gap: 1.1rem; padding: 0.3rem 2rem 0.6rem; } }
     .more-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; max-width: 1000px; margin: 0 auto; }
     .more-videos figure { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 0; }
     .more-videos figure.extra { display: none; }
@@ -436,16 +430,16 @@
   </div>
   <div class="marquee" id="clientMarquee">
     <ul class="marquee-track">
-        <li class="tall"><img src="images/clients/top-sharon.png" width="354" height="532" alt="TOP במרחבי השרון" loading="lazy" /></li>
-        <li><img src="images/clients/smood.png" width="700" height="188" alt="סמוד" loading="lazy" /></li>
-        <li class="tall"><img src="images/clients/y38.png" width="358" height="450" alt="ירמיהו 38 ירושלים, by Ir Shalem" loading="lazy" /></li>
-        <li class="tall"><img src="images/clients/psagot.png" width="423" height="450" alt="פסגות" loading="lazy" /></li>
-        <li class="tall"><img src="images/clients/yechida.png" width="266" height="277" alt="היחידה הארצית לחקירות וביטחון" loading="lazy" /></li>
-        <li class="tall"><img src="images/clients/brodetsky.png" width="735" height="564" alt="ברודצקי By Goshen" loading="lazy" /></li>
-        <li><img src="images/clients/asha.png" width="700" height="382" alt="אשא" loading="lazy" /></li>
-        <li><img src="images/clients/eshkol.png" width="800" height="410" alt="אשכול מגורים" loading="lazy" /></li>
-        <li><img src="images/clients/zeitouni.png" width="926" height="292" alt="קבוצת זיתוני" loading="lazy" /></li>
-        <li><img src="images/clients/teva-castel.png" width="700" height="265" alt="טבע קסטל" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/top-sharon.webp" width="133" height="200" alt="TOP במרחבי השרון" loading="lazy" /></li>
+        <li><img src="images/clients/smood.webp" width="626" height="168" alt="סמוד" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/y38.webp" width="159" height="200" alt="ירמיהו 38 ירושלים, by Ir Shalem" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/psagot.webp" width="188" height="200" alt="פסגות" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/yechida.webp" width="192" height="200" alt="היחידה הארצית לחקירות וביטחון" loading="lazy" /></li>
+        <li class="tall"><img src="images/clients/brodetsky.webp" width="261" height="200" alt="ברודצקי By Goshen" loading="lazy" /></li>
+        <li><img src="images/clients/asha.webp" width="308" height="168" alt="אשא" loading="lazy" /></li>
+        <li><img src="images/clients/eshkol.webp" width="328" height="168" alt="אשכול מגורים" loading="lazy" /></li>
+        <li><img src="images/clients/zeitouni.webp" width="533" height="168" alt="קבוצת זיתוני" loading="lazy" /></li>
+        <li><img src="images/clients/teva-castel.webp" width="444" height="168" alt="טבע קסטל" loading="lazy" /></li>
     </ul>
   </div>
 </section>
@@ -470,10 +464,11 @@
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">התחדשות עירונית</span>
-      <h2>מה הדיירים רואים באסיפה</h2>
+      <h2>מה הדיירים רואים באסיפה?</h2>
+      <p class="lead">עיר לא רק גדלה, היא מתחדשת. לפני שדיירים חותמים על התחדשות עירונית, כמו תמ״א 38 או פינוי־בינוי, הם רוצים להבין מה מחכה להם. סרטון על החיים בבניין ובשכונה החדשה מראה להם את זה באסיפה, בלי שרטוטים.</p>
     </div>
     <figure class="assembly reveal">
-      <video controls playsinline preload="none" poster="media/reels/zeitouni-wide.jpg" aria-label="קבוצת זיתוני, סרטון לכנס דיירים"><source src="media/reels/zeitouni-wide.mp4" type="video/mp4" /></video>
+      <video controls playsinline preload="none" data-poster="media/reels/zeitouni-wide.jpg" aria-label="קבוצת זיתוני, סרטון לכנס דיירים"><source src="media/reels/zeitouni-wide.mp4" type="video/mp4" /></video>
       <figcaption>קבוצת זיתוני · סרטון לכנס דיירים</figcaption>
     </figure>
   </div>
@@ -624,7 +619,6 @@
 </div>
 
 <script src="media.js"></script>
-<script src="promo.js"></script>
 <script>
   var M = window.SITE_MEDIA || {};
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; }
@@ -680,7 +674,7 @@
 
   // ── Explainer ──
   var ex = document.getElementById('explainer');
-  if (M.explainer) { ex.src = M.explainer; ex.poster = M.explainerPoster || ''; }
+  if (M.explainer) { ex.src = M.explainer; ex.dataset.poster = M.explainerPoster || ''; }
   else document.getElementById('explainer-sec').hidden = true;
 
   // ── Promo: vertical animation drawn on a canvas, plays muted while on screen ──
@@ -759,61 +753,40 @@
     box.hidden = false; box.classList.add('in'); (document.getElementById('work') || {}).hidden = false;
     watchVideos(box);
   }
-  // ── Works: two marquee rows (one moves left, one right). Videos autoplay muted when visible; a button turns the sound on. ──
-  var worksReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ── Works: two swipeable strips of posters. Nothing downloads until a card is tapped; then only that video loads, with sound. ──
   function buildWorks() {
     var rows = document.getElementById('worksRows'), list = M.moreVideos || [];
     if (!list.length) return;
     [0, 1].forEach(function (ri) {
       var mine = list.filter(function (v) { return (v.row || 0) === ri; });
       if (!mine.length) return;
-      var wrap = el('div', { 'class': 'w-marquee ' + (ri === 0 ? 'l' : 'r') }), track = el('ul', { 'class': 'w-track' });
-      function card(v, clone) {
-        var li = el('li', { 'class': 'w-card' + (v.wide ? ' wide' : '') });
-        if (clone) li.setAttribute('aria-hidden', 'true');
-        li.innerHTML = '<div class="w-media"><video data-src="' + esc(v.src) + '" poster="' + esc(v.poster || '') + '" muted loop playsinline preload="none" aria-label="' + esc(v.title || '') + '"></video>'
-          + '<button type="button" class="w-play" aria-label="ניגון: ' + esc(v.title || '') + '"' + (clone ? ' tabindex="-1"' : '') + '><i class="fas fa-play"></i></button>'
-          + '<button type="button" class="w-snd" aria-pressed="false" aria-label="הפעלת קול: ' + esc(v.title || '') + '"' + (clone ? ' tabindex="-1"' : '') + '><i class="fas fa-volume-xmark"></i></button></div>'
+      var strip = el('div', { 'class': 'w-strip', role: 'list' });
+      mine.forEach(function (v) {
+        var li = el('div', { 'class': 'w-card' + (v.wide ? ' wide' : ''), role: 'listitem' });
+        li.innerHTML = '<div class="w-media"><img src="' + esc(v.poster) + '" alt="' + esc(v.title || '') + '" width="405" height="720" loading="lazy" decoding="async" />'
+          + '<button type="button" class="w-play" data-src="' + esc(v.src) + '" aria-label="ניגון: ' + esc(v.title || '') + '"><i class="fas fa-play"></i></button></div>'
           + '<p>' + esc(v.title || '') + '</p>';
-        return li;
-      }
-      mine.forEach(function (v) { track.appendChild(card(v, false)); });
-      if (!worksReduce) mine.forEach(function (v) { track.appendChild(card(v, true)); });
-      wrap.appendChild(track); rows.appendChild(wrap);
+        strip.appendChild(li);
+      });
+      rows.appendChild(strip);
     });
     rows.hidden = false; document.getElementById('clients').hidden = false;
-    var vids = rows.querySelectorAll('video');
-    function load(v) { if (!v.getAttribute('src')) v.src = v.dataset.src; }
-    if ('IntersectionObserver' in window) {
-      var wio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          var v = e.target;
-          if (e.isIntersecting) { load(v); if (!worksReduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.parentNode.classList.add('stalled'); }); } else v.parentNode.classList.add('stalled'); }
-          else { v.pause(); if (!v.muted) setSound(v, false); }
-        });
-      }, { threshold: 0.35 });
-      vids.forEach(function (v) { wio.observe(v); });
-    } else { vids.forEach(function (v) { load(v); v.play().catch(function () {}); }); }
-    vids.forEach(function (v) { v.addEventListener('playing', function () { v.parentNode.classList.remove('stalled'); }); });
-    rows.addEventListener('click', function (e) {
-      var pl = e.target.closest('.w-play'); if (!pl) return;
-      var v = pl.parentNode.querySelector('video'); load(v); v.play().catch(function () {});
-    });
-    function setSound(v, on) {
-      var btn = v.parentNode.querySelector('.w-snd');
-      v.muted = !on; btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.querySelector('i').className = on ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
-      btn.setAttribute('aria-label', (on ? 'כיבוי קול: ' : 'הפעלת קול: ') + (v.getAttribute('aria-label') || ''));
+    var current = null;
+    function restore(card) {
+      var media = card.querySelector('.w-media'), v = media.querySelector('video'); if (!v) return;
+      v.pause(); media.innerHTML = card._orig;
     }
     rows.addEventListener('click', function (e) {
-      var btn = e.target.closest('.w-snd'); if (!btn) return;
-      var v = btn.parentNode.querySelector('video'), turnOn = v.muted;
-      vids.forEach(function (o) { if (o !== v && !o.muted) setSound(o, false); });
-      load(v); setSound(v, turnOn);
-      if (turnOn) { v.currentTime = 0; v.play().catch(function () {}); }
-      rows.classList.toggle('paused', turnOn);
+      var b = e.target.closest('.w-play'); if (!b) return;
+      var card = b.closest('.w-card'), media = card.querySelector('.w-media');
+      if (current && current !== card) restore(current);
+      card._orig = media.innerHTML; current = card;
+      var img = media.querySelector('img'), v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.preload = 'auto'; v.poster = img.getAttribute('src'); v.src = b.dataset.src; v.setAttribute('playsinline', '');
+      media.innerHTML = ''; media.appendChild(v);
+      v.play().catch(function () {});
+      v.addEventListener('ended', function () { restore(card); current = null; });
     });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { vids.forEach(function (o) { if (!o.muted) setSound(o, false); }); rows.classList.remove('paused'); } });
   }
   buildWorks();
 
@@ -874,7 +847,8 @@
   // Hero background loop: the poster shows first, the short silent loop loads after the page is ready.
   (function () {
     var v = document.getElementById('heroLoop');
-    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cn = navigator.connection || {};
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches || cn.saveData || /(^|-)(2g|3g)$/.test(cn.effectiveType || '')) return;
     function go() {
       v.src = window.innerWidth < 900 ? 'media/hero/loop-m.mp4' : 'media/hero/loop-d.mp4';
       v.addEventListener('loadeddata', function () { v.classList.add('ready'); v.play().catch(function () {}); }, { once: true });
@@ -882,6 +856,15 @@
     }
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!v.getAttribute('src')) return; if (es[0].isIntersecting) v.play().catch(function () {}); else v.pause(); }).observe(v);
+  })();
+
+  // Video posters load only when the video is close to the screen.
+  (function () {
+    var vs = document.querySelectorAll('video[data-poster]');
+    function setP(v) { if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster; }
+    if (!('IntersectionObserver' in window)) { vs.forEach(setP); return; }
+    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { setP(e.target); o.unobserve(e.target); } }); }, { rootMargin: '600px 0px' });
+    vs.forEach(function (v) { o.observe(v); });
   })();
 
   watchVideos(document);
@@ -908,12 +891,20 @@
 </script>
 
 <script type="module">
-  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
-  const supabase = createClient(
+  // The database client loads only when someone touches the form (keeps the first load light).
+  let supabase = null;
+  async function getDb() {
+    if (!supabase) {
+      const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm');
+      supabase = createClient(
     'https://kynnuobrybwdcixoefwu.supabase.co',
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5bm51b2JyeWJ3ZGNpeG9lZnd1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3NjM5NzAsImV4cCI6MjA5NzMzOTk3MH0.tY6J0ig66nw3MT3oGBiuVYTf-yYkWAwoopauC9f6aPk'
-  );
+      );
+    }
+    return supabase;
+  }
+  document.getElementById('leadForm').addEventListener('focusin', function () { getDb().catch(function () {}); }, { once: true });
+
 
   document.getElementById('leadForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -933,7 +924,7 @@
     let utm = '';
     try { utm = sessionStorage.getItem('utm') || ''; } catch (err) {}
     const businessType = [role, company, utm && 'utm: ' + utm].filter(Boolean).join(' | ');
-    const { error } = await supabase.from('leads').insert({ name, phone, business_type: businessType });
+    let error = null; try { const db = await getDb(); ({ error } = await db.from('leads').insert({ name, phone, business_type: businessType })); } catch (err) { error = err; }
     if (error) { btn.disabled = false; btn.textContent = 'קבלו הצעה'; var fe=document.getElementById('formErr'); fe.style.display='block'; return; }
     window.trackLead?.(role);
     document.getElementById('leadForm').style.display = 'none';
