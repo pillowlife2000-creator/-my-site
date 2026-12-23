@@ -12,12 +12,12 @@ var K = 'https://media.kolbo.ai/kolboai-media/generated-images/6a90b7820d92b30dd
 window.SITE_MEDIA = {
   // אנימציית הגלילה בראש העמוד: מהרחוב, לאורך הבניין, ועד הסלון.
   // הסרטון הועלה ל-4K עם שיפור איכות (Bytedance), ואז כווץ: מחשב 1440p, טלפון חיתוך אנכי 1080x1920 מהמרכז. פריים מפתח כל 4 פריימים לגלילה חלקה.
-  scrollVideo: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793226118559-fpv_4k_desk2.mp4',
-  scrollVideoMobile: 'media/hero/mobile.mp4',
-  scrollPoster: K + 'Image-1-shows-the-residen-6ae16b22a7f161b80422821a-nano-banana-2-image.jpeg', // תמונת רקע לראש העמוד. ריק = פתיח לבן נקי
+  scrollVideo: '',
+  scrollPoster: 'media/hero/poster.jpg',
 
   // סרטון ההסבר.
-  explainer: '', // ריק = קטע סרטון ההסבר מוסתר
+  explainer: 'media/reels/dream-intro.mp4',
+  explainerPoster: 'media/reels/dream-intro.jpg',
 
   // סרטון התדמית האנכי באתר (אנימציה בקוד, promo.js). כל שורה כאן היא חומר שמשתתף בו.
   // כדי להחליף חומר, מחליפים את הקישור. promo: null מסתיר את הקטע.
@@ -45,9 +45,15 @@ window.SITE_MEDIA = {
   featured: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793201194118-main_web.mp4', // נדלן לעצמי (מכווץ לאתר, 1080p)
   // שאר הסרטונים בתיקייה מופיעים מתחת לראשי, ונפתחים בלחיצה. אפשר להוסיף גם כאן ידנית:
   moreVideos: [
-    { src: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793228522051-shviro_v.mp4', title: 'שבירו בחיפה' },
-    { src: 'media/reels/japan.mp4', title: 'בית בהשראת יפן' },
-    { src: 'media/reels/sharon.mp4', title: 'מרחבי השרון' },
+    { type: 'youtube', id: 'e3eQOfIh3yY', title: 'מלון ASHA · סרטון תדמית' },
+    { type: 'youtube', id: 'KYBgnHDZNwc', title: 'ASHA · הקבוצה של מוש' },
+    { type: 'youtube', id: 'v1YN-4oEpW0', title: 'קבוצת זיתוני' },
+    { type: 'youtube', id: 'Pg8jwGg1bTY', title: 'במרחבי השרון' },
+    { type: 'youtube', id: 'VfnSJ_C6uX8', title: 'וידה · פרסומת חנוכה' },
+    { type: 'youtube', id: 'j1OGZ7FskdY', title: 'DREAM · יפן' },
+    { type: 'youtube', id: '-Kaam9-ZiDs', title: 'DREAM · נדל״ן' },
+    { type: 'youtube', id: 'snsi7x1d80s', title: 'ברודצקי · Bi Goshen' },
+    { type: 'youtube', id: 'FiVAkCGuBtI', title: 'קבוצת זיתוני', wide: true },
   ],
 
   // לפני ואחרי. אפשר להוסיף עוד זוגות.
@@ -66,14 +72,5 @@ window.SITE_MEDIA = {
 
   // רילס וסרטונים (למשל מהאינסטגרם). ריק = הקטע מוסתר.
   reels: [
-    { type: 'youtube', id: 'e3eQOfIh3yY', title: 'מלון ASHA · סרטון תדמית' },
-    { type: 'youtube', id: 'KYBgnHDZNwc', title: 'ASHA · הקבוצה של מוש' },
-    { type: 'youtube', id: 'v1YN-4oEpW0', title: 'קבוצת זיתוני' },
-    { type: 'youtube', id: 'Pg8jwGg1bTY', title: 'במרחבי השרון · עומר נדל״ן' },
-    { type: 'youtube', id: 'VfnSJ_C6uX8', title: 'וידה · פרסומת חנוכה' },
-    { type: 'youtube', id: 'j1OGZ7FskdY', title: 'DREAM · יפן' },
-    { type: 'youtube', id: '-Kaam9-ZiDs', title: 'DREAM · נדל״ן' },
-    { type: 'youtube', id: 'snsi7x1d80s', title: 'ברודצקי' },
-    { type: 'youtube', id: 'FiVAkCGuBtI', title: 'קבוצת זיתוני', wide: true },
   ]
 };

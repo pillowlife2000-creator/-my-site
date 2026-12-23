@@ -88,10 +88,11 @@
 
     .clients-strip { padding: 3rem 0 2.5rem; text-align: center; }
     .clients-strip h2 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 1.2rem; }
-    .client-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.6rem 3.5rem; margin-bottom: 1.4rem; }
-    .client-logos img { display: block; max-width: 44%; object-fit: contain; }
-    .client-names { color: var(--muted); font-size: 1rem; }
-    .clients-strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem 2.6rem; list-style: none; font-size: 1.25rem; font-weight: 700; }
+    .client-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; max-width: 900px; margin: 0 auto; list-style: none; }
+    .client-tiles li { background: #fff; border: 1px solid var(--line); border-radius: 6px; height: 96px; display: flex; align-items: center; justify-content: center; padding: 0.8rem 1rem; }
+    .client-tiles span { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+    .client-tiles img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+    @media (max-width: 600px) { .client-tiles { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .client-tiles li { height: 84px; } .client-tiles span { font-size: 1.05rem; } }
     .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.4rem 0; background: var(--soft); }
     .strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 2.5rem; list-style: none; color: var(--ink); font-size: 0.95rem; font-weight: 500; }
     .strip li::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--teal); margin-left: 0.7rem; transform: skewX(-20deg); }
@@ -107,6 +108,14 @@
     .more-btn { display: block; margin: 1.6rem auto 0; }
     .more-videos video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--ink); }
     .more-videos figcaption { padding: 0.9rem 1.1rem; font-weight: 500; }
+    .more-videos .yt-play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--ink); cursor: pointer; aspect-ratio: 9 / 16; }
+    .more-videos figure.wide .yt-play { aspect-ratio: 16 / 9; }
+    .more-videos .yt-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .more-videos .yt-play i { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.92); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; padding-left: 3px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+    .more-videos .yt-play:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+    .more-videos iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: var(--ink); }
+    .more-videos figure.wide iframe { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) { .more-videos .yt-play i { width: 44px; height: 44px; font-size: 0.95rem; } }
     .more-videos figure.wide { grid-column: 1 / -1; }
     .more-videos figure.wide video { aspect-ratio: 16 / 9; object-fit: contain; }
     @media (max-width: 700px) { .sec { padding: 3.5rem 0; } .head { margin-bottom: 2rem; } #promo-sec { padding-top: 0.5rem; } }
@@ -256,6 +265,7 @@
     .fly-hint span { width: 2px; height: 34px; background: linear-gradient(#fff, transparent); animation: hint 1.6s ease-in-out infinite; }
     @keyframes hint { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
     .fly.static { height: 100vh; height: 100svh; }
+    .fly.static .fly-bar, .fly.static .fly-hint { display: none; }
     .fly.plain { height: auto; background: var(--white); }
     .fly.plain .fly-stick { position: static; height: auto; }
     .fly.plain .fly-poster, .fly.plain .fly-shade { display: none; }
@@ -354,8 +364,8 @@
 
 <section class="fly" id="top" aria-label="סיור וירטואלי בפרויקט">
   <div class="fly-stick">
-    <img class="fly-poster" id="flyPoster" alt="הדמיית מגדל מגורים מהרחוב" fetchpriority="high" />
-    <video id="flyVideo" muted playsinline preload="auto" aria-hidden="true"></video>
+    <picture><source media="(max-width: 900px)" srcset="media/hero/poster-m.jpg" /><img class="fly-poster" id="flyPoster" src="media/hero/poster.jpg" width="1920" height="1072" alt="הדמיית מגדל מגורים מהרחוב" fetchpriority="high" /></picture>
+    <video id="flyVideo" muted playsinline preload="none" aria-hidden="true" hidden></video>
     <div class="fly-shade"></div>
     <div class="fly-copy">
       <div class="wrap fly-step on" data-from="0" data-to="0.3">
@@ -396,6 +406,16 @@
   </ul>
 </div>
 
+<section class="sec soft" id="explainer-sec">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">בקצרה</span>
+      <h2>מי אנחנו</h2>
+    </div>
+    <div class="explainer reveal"><video id="explainer" controls playsinline preload="none"></video></div>
+  </div>
+</section>
+
 <section class="sec" id="clients" hidden>
   <div class="wrap">
     <div class="head reveal">
@@ -408,12 +428,15 @@
 
 <section class="clients-strip" aria-label="לקוחות">
   <div class="wrap">
-    <h2>עבדתי עם</h2>
-    <div class="client-logos">
-      <img src="images/clients/teva-castel.png" width="700" height="265" alt="טבע קסטל" loading="lazy" style="height:64px;width:auto" />
-      <img src="images/clients/asha.png" width="700" height="382" alt="אשא" loading="lazy" style="height:76px;width:auto" />
-    </div>
-    <p class="client-names">וגם: ברודצקי · בי גושן · אשכול מגורים · קבוצת זיתוני</p>
+    <h2>עבדנו עם</h2>
+    <ul class="client-tiles">
+      <li><span>ברודצקי</span></li>
+      <li><span>בי גושן</span></li>
+      <li><img src="images/clients/asha.png" width="700" height="382" alt="אשא" loading="lazy" /></li>
+      <li><span>אשכול מגורים</span></li>
+      <li><span>קבוצת זיתוני</span></li>
+      <li><img src="images/clients/teva-castel.png" width="700" height="265" alt="טבע קסטל" loading="lazy" /></li>
+    </ul>
   </div>
 </section>
 
@@ -454,15 +477,7 @@
   </div>
 </section>
 
-<section class="sec soft" id="explainer-sec">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">ב־30 שניות</span>
-      <h2>מה אני עושה</h2>
-    </div>
-    <div class="explainer reveal"><video id="explainer" controls playsinline preload="metadata"></video></div>
-  </div>
-</section>
+
 
 
 
@@ -654,7 +669,7 @@
   var fly = document.getElementById('top'), vid = document.getElementById('flyVideo');
   var bar = document.getElementById('flyBar'), hint = document.getElementById('flyHint');
   var steps = fly.querySelectorAll('.fly-step');
-  document.getElementById('flyPoster').src = M.scrollPoster || '';
+  
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var target = 0, current = 0;
   // Without a scroll video (or with reduced motion) the section is a normal one-screen hero.
@@ -697,7 +712,7 @@
 
   // ── Explainer ──
   var ex = document.getElementById('explainer');
-  if (M.explainer) { ex.src = M.explainer; ex.poster = (M.gallery && M.gallery[0] && M.gallery[0].src) || ''; }
+  if (M.explainer) { ex.src = M.explainer; ex.poster = M.explainerPoster || ''; }
   else document.getElementById('explainer-sec').hidden = true;
 
   // ── Promo: vertical animation drawn on a canvas, plays muted while on screen ──
@@ -777,22 +792,34 @@
     watchVideos(box);
   }
   var moreCount = 0;
-  function addMoreVideo(src, title, wide) {
+  function addMoreVideo(item) {
     var wrap = document.getElementById('moreVideos');
     moreCount++;
-    var extra = moreCount > 5;
-    var f = el('figure', extra ? { 'class': 'extra' } : {});
-    f.innerHTML = '<video src="' + esc(src) + (extra ? '' : '#t=0.1') + '" controls playsinline preload="' + (extra ? 'none' : 'metadata') + '"></video>' + (title ? '<figcaption>' + esc(title) + '</figcaption>' : '');
+    var extra = moreCount > 5, cls = (extra ? 'extra' : '') + (item.wide ? ' wide' : '');
+    var f = el('figure', cls.trim() ? { 'class': cls.trim() } : {});
+    if (item.type === 'youtube') {
+      // Poster and play button first; the YouTube player loads only on click.
+      f.innerHTML = '<button type="button" class="yt-play" data-id="' + esc(item.id) + '" aria-label="ניגון: ' + esc(item.title || 'סרטון') + '">'
+        + '<img src="media/yt/' + esc(item.id) + '.jpg" alt="' + esc(item.title || '') + '" width="' + (item.wide ? 960 : 405) + '" height="' + (item.wide ? 540 : 720) + '" loading="lazy" /><i class="fas fa-play"></i></button>'
+        + (item.title ? '<figcaption>' + esc(item.title) + '</figcaption>' : '');
+    } else {
+      f.innerHTML = '<video src="' + esc(item.src) + (extra ? '' : '#t=0.1') + '" controls playsinline preload="' + (extra ? 'none' : 'metadata') + '"></video>' + (item.title ? '<figcaption>' + esc(item.title) + '</figcaption>' : '');
+    }
     wrap.appendChild(f); wrap.hidden = false; document.getElementById('clients').hidden = false;
     if (extra && !document.getElementById('moreBtn')) {
       var btn = el('button', { 'class': 'btn btn-ghost more-btn', id: 'moreBtn', type: 'button' });
       btn.textContent = 'עוד עבודות';
       btn.addEventListener('click', function () { wrap.classList.add('all'); wrap.querySelectorAll('.extra video').forEach(function (v) { v.preload = 'metadata'; }); btn.remove(); });
-      wrap.parentNode.appendChild(btn);
+      wrap.parentNode.insertBefore(btn, wrap.nextSibling);
     }
   }
+  document.getElementById('moreVideos').addEventListener('click', function (e) {
+    var b = e.target.closest('.yt-play'); if (!b) return;
+    var f = b.parentNode, fc = f.querySelector('figcaption'), cap = fc ? fc.outerHTML : '';
+    f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.id) + '?autoplay=1&rel=0&playsinline=1" title="סרטון" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>' + cap;
+  });
   if (M.featured) setFeature(M.featured);
-  (M.moreVideos || []).forEach(function (v) { addMoreVideo(v.src, v.title, v.wide); });
+  (M.moreVideos || []).forEach(function (v) { addMoreVideo(v); });
 
   // Files uploaded to media/works on GitHub appear here by themselves, sorted by file name.
   // A file named "מגדל בתל אביב - הדמיית חוץ.jpg" gets the title and subtitle from its name.
@@ -809,7 +836,7 @@
         if (/^(img|dsc|vid|pxl|whatsapp|screenshot|photo|video)[\s_-]*\d/i.test(title) || /^\d+$/.test(title)) { title = ''; sub = ''; }
         var src = 'media/works/' + f.name;
         if (type === 'video' && M.featuredName && norm(f.name).indexOf(norm(M.featuredName)) !== -1) setFeature(src);
-        else if (type === 'video') addMoreVideo(src, title);
+        else if (type === 'video') addMoreVideo({ src: src, title: title });
         else addWork({ type: type, src: src, title: title, sub: sub }, true);
       });
   }).catch(function () {});
