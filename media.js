@@ -45,28 +45,28 @@ window.SITE_MEDIA = {
   // שאר הסרטונים בתיקייה מופיעים מתחת לראשי, ונפתחים בלחיצה. אפשר להוסיף גם כאן ידנית:
   moreVideos: [
     { src: 'media/reels/vida.mp4', poster: 'media/reels/vida.jpg', title: 'VIDA', logo: 'images/clients/vida.webp', row: 0 },
-    { src: 'media/reels/eshkol-sirkin.mp4', poster: 'media/reels/eshkol-sirkin.jpg', title: 'אשכול מגורים', row: 0 },
+    { src: 'media/reels/eshkol-sirkin.mp4', poster: 'media/reels/eshkol-sirkin.jpg', title: 'אשכול מגורים', logo: 'images/clients/eshkol.webp', row: 0 },
     { src: 'media/reels/base44.mp4', poster: 'media/reels/base44.jpg', title: 'Base44', row: 0 },
-    { src: 'media/reels/sharon.mp4', poster: 'media/reels/sharon.jpg', title: 'במרחבי השרון', row: 0 },
-    { src: 'media/reels/asha-group.mp4', poster: 'media/reels/asha-group.jpg', title: 'קבוצת מוש', row: 0 },
-    { src: 'media/reels/brodetsky.mp4', poster: 'media/reels/brodetsky.jpg', title: 'ברודצקי · By Goshen', row: 1 },
-    { src: 'media/reels/dream-bts.mp4', poster: 'media/reels/dream-bts.jpg', title: 'DREAM', row: 1 },
-    { src: 'media/reels/asha-hotel.mp4', poster: 'media/reels/asha-hotel.jpg', title: 'ASHA', row: 1 },
-    { src: 'media/reels/dream-nadlan.mp4', poster: 'media/reels/dream-nadlan.jpg', title: 'DREAM', row: 1 },
-    { src: 'media/reels/dream-tadmyenu.mp4', poster: 'media/reels/dream-tadmyenu.jpg', title: 'DREAM', row: 1 },
+    { src: 'media/reels/sharon.mp4', poster: 'media/reels/sharon.jpg', title: 'במרחבי השרון', logo: 'images/clients/top-sharon.webp', row: 0 },
+    { src: 'media/reels/asha-group.mp4', poster: 'media/reels/asha-group.jpg', title: 'קבוצת מוש', logo: 'images/clients/asha.webp', sub: 'קבוצת מוש', row: 0 },
+    { src: 'media/reels/brodetsky.mp4', poster: 'media/reels/brodetsky.jpg', title: 'ברודצקי · By Goshen', logo: 'images/clients/brodetsky.webp', row: 1 },
+    { src: 'media/reels/dream-bts.mp4', poster: 'media/reels/dream-bts.jpg', title: 'DREAM', logo: 'images/logo.png', row: 1 },
+    { src: 'media/reels/asha-hotel.mp4', poster: 'media/reels/asha-hotel.jpg', title: 'ASHA', logo: 'images/clients/asha.webp', row: 1 },
+    { src: 'media/reels/dream-nadlan.mp4', poster: 'media/reels/dream-nadlan.jpg', title: 'DREAM', logo: 'images/logo.png', row: 1 },
+    { src: 'media/reels/dream-tadmyenu.mp4', poster: 'media/reels/dream-tadmyenu.jpg', title: 'DREAM', logo: 'images/logo.png', row: 1 },
   ],
 
   // עוד סרטונים: הקטע התחתון, לא נדל״ן.
   extraVideos: [
     { src: 'media/reels/base44.mp4', poster: 'media/reels/base44.jpg', title: 'Base44' },
-    { src: 'media/reels/dream-bts.mp4', poster: 'media/reels/dream-bts.jpg', title: 'DREAM' },
+    { src: 'media/reels/dream-bts.mp4', poster: 'media/reels/dream-bts.jpg', title: 'DREAM', logo: 'images/logo.png' },
     { src: 'media/reels/zeyra-ring.mp4', poster: 'media/reels/zeyra-ring.jpg', title: 'ZÈYRA' },
     { src: 'media/reels/zeyra-necklace.mp4', poster: 'media/reels/zeyra-necklace.jpg', title: 'ZÈYRA' },
     { src: 'media/reels/vanilla.mp4', poster: 'media/reels/vanilla.jpg', title: 'PLANIFOLLIA' },
-    { src: 'media/reels/teva-castel.mp4', poster: 'media/reels/teva-castel.jpg', title: 'טבע קסטל' },
-    { src: 'media/reels/smood-kikim.mp4', poster: 'media/reels/smood-kikim.jpg', title: 'Smood' },
-    { src: 'media/reels/smood-kids.mp4', poster: 'media/reels/smood-kids.jpg', title: 'Smood' },
-    { src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg', title: 'DREAM · יפן' },
+    { src: 'media/reels/teva-castel.mp4', poster: 'media/reels/teva-castel.jpg', title: 'טבע קסטל', logo: 'images/clients/teva-castel.webp' },
+    { src: 'media/reels/smood-kikim.mp4', poster: 'media/reels/smood-kikim.jpg', title: 'Smood', logo: 'images/clients/smood.webp' },
+    { src: 'media/reels/smood-kids.mp4', poster: 'media/reels/smood-kids.jpg', title: 'Smood', logo: 'images/clients/smood.webp' },
+    { src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg', title: 'DREAM · יפן', logo: 'images/logo.png' },
   ],
 
   // לפני ואחרי. אפשר להוסיף עוד זוגות.
