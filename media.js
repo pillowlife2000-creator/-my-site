@@ -56,6 +56,7 @@ window.SITE_MEDIA = {
     { src: 'media/reels/zeyra-necklace.mp4', poster: 'media/reels/zeyra-necklace.jpg', title: 'ZÈYRA', row: 1 },
     { src: 'media/reels/dream-tadmyenu.mp4', poster: 'media/reels/dream-tadmyenu.jpg', title: 'DREAM', row: 1 },
     { src: 'media/reels/dream-bts.mp4', poster: 'media/reels/dream-bts.jpg', title: 'DREAM', row: 1 },
+    { src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg', title: 'DREAM · יפן', row: 1 },
   ],
 
   // עוד סרטונים: הקטע התחתון, לא נדל״ן.
@@ -64,7 +65,6 @@ window.SITE_MEDIA = {
     { src: 'media/reels/zeyra-ring.mp4', poster: 'media/reels/zeyra-ring.jpg', title: 'ZÈYRA' },
     { src: 'media/reels/vanilla.mp4', poster: 'media/reels/vanilla.jpg', title: 'תמצית וניל' },
     { src: 'media/reels/smood-kids.mp4', poster: 'media/reels/smood-kids.jpg', title: 'Smood' },
-    { src: 'media/reels/japan.mp4', poster: 'media/reels/japan.jpg', title: 'DREAM · יפן' },
   ],
 
   // לפני ואחרי. אפשר להוסיף עוד זוגות.
