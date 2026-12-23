@@ -1,7 +1,7 @@
 # Dream Production — אתר נדל״ן (שליו רביבו)
 
 אתר סטטי בעברית (RTL), ללא build. מפורסם ב-GitHub Pages:
-https://pillowlife2000-creator.github.io/-my-site/
+https://dream-productions.co.il/ (דומיין מחובר דרך Cloudflare; לא למחוק את הקובץ `CNAME`)
 העבודה: ענף חדש ← PR ← squash merge ל-main (האתר מתעדכן תוך דקה-שתיים). אין להשתמש בכלי GitHub MCP; משתמשים ב-`gh api`.
 
 ## מבנה
