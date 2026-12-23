@@ -66,5 +66,14 @@ window.SITE_MEDIA = {
 
   // רילס וסרטונים (למשל מהאינסטגרם). ריק = הקטע מוסתר.
   reels: [
+    { type: 'youtube', id: 'e3eQOfIh3yY', title: 'מלון ASHA · סרטון תדמית' },
+    { type: 'youtube', id: 'KYBgnHDZNwc', title: 'ASHA · הקבוצה של מוש' },
+    { type: 'youtube', id: 'v1YN-4oEpW0', title: 'קבוצת זיתוני' },
+    { type: 'youtube', id: 'Pg8jwGg1bTY', title: 'במרחבי השרון · עומר נדל״ן' },
+    { type: 'youtube', id: 'VfnSJ_C6uX8', title: 'וידה · פרסומת חנוכה' },
+    { type: 'youtube', id: 'j1OGZ7FskdY', title: 'DREAM · יפן' },
+    { type: 'youtube', id: '-Kaam9-ZiDs', title: 'DREAM · נדל״ן' },
+    { type: 'youtube', id: 'snsi7x1d80s', title: 'ברודצקי' },
+    { type: 'youtube', id: 'FiVAkCGuBtI', title: 'קבוצת זיתוני', wide: true },
   ]
 };
