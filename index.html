@@ -133,6 +133,8 @@
     .works-rows { --h: 250px; display: grid; gap: 1.2rem; margin-top: 0.5rem; }
     .w-marquee { direction: ltr; overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0 0.2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
     .w-marquee::-webkit-scrollbar { display: none; }
+    .w-marquee.fit { overflow: hidden; }
+    .w-marquee.fit .w-track { justify-content: center; width: 100%; }
     .w-track { display: flex; align-items: flex-start; gap: 0.8rem; width: max-content; padding: 0 0.4rem; }
     .w-card { flex: none; width: calc(var(--h) * 9 / 16); text-align: center; }
     .w-card.wide { width: calc(var(--h) * 16 / 9); }
@@ -832,11 +834,13 @@
       wrap.appendChild(track); rows.appendChild(wrap); rows.hidden = false;
       // One set must be wider than nothing; repeat it so the loop never runs out of cards.
       var W = track.scrollWidth || 1;
-      if (!still) { var copies = 2 + Math.ceil(Math.max(window.innerWidth, 1200) / W); for (var k = 0; k < copies; k++) mine.forEach(function (v) { track.appendChild(card(v, true)); }); }
+      var fits = (W + 24) <= wrap.clientWidth;   // the whole set fits on screen: show each video once, no looping
+      if (fits) { wrap.classList.add('fit'); W = 0; }
+      if (!still && !fits) { var copies = 2 + Math.ceil(Math.max(window.innerWidth, 1200) / W); for (var k = 0; k < copies; k++) mine.forEach(function (v) { track.appendChild(card(v, true)); }); }
       wrap._W = W;
     });
     // Auto-scroll (left row moves one way, right row the other). A finger or mouse drag moves it by hand; it resumes afterwards.
-    var lanes = Array.prototype.slice.call(rows.querySelectorAll('.w-marquee')).map(function (w, i) { return { el: w, dir: i === 0 ? 1 : -1, pos: 0, held: false, t: 0 }; });
+    var lanes = Array.prototype.slice.call(rows.querySelectorAll('.w-marquee:not(.fit)')).map(function (w) { return { el: w, dir: w.classList.contains('l') ? 1 : -1, pos: 0, held: false, t: 0 }; });
     function W(l) { return l.el._W || 1; }
     function init() { lanes.forEach(function (l) { l.pos = W(l); l.el.scrollLeft = l.pos; }); }
     init(); window.addEventListener('load', init);
