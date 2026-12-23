@@ -41,19 +41,17 @@ window.SITE_MEDIA = {
 
   // הסרטון הראשי של העבודות: מתנגן לבד כל הזמן.
   // כל סרטון בתיקייה media/works ששמו מכיל את המילים האלה יהיה הסרטון הראשי.
-  featuredName: 'נדלן לעצמי',
-  featured: 'https://media.kolbo.ai/kolboai-media/uploaded-videos/6a90b7820d92b30dd2560541/6ae168392f760bb97affd0b4/1793201194118-main_web.mp4', // נדלן לעצמי (מכווץ לאתר, 1080p)
+  featured: '',
   // שאר הסרטונים בתיקייה מופיעים מתחת לראשי, ונפתחים בלחיצה. אפשר להוסיף גם כאן ידנית:
   moreVideos: [
-    { type: 'youtube', id: 'e3eQOfIh3yY', title: 'מלון ASHA · סרטון תדמית' },
-    { type: 'youtube', id: 'KYBgnHDZNwc', title: 'ASHA · הקבוצה של מוש' },
+    { type: 'youtube', id: 'e3eQOfIh3yY', title: 'ASHA' },
+    { type: 'youtube', id: 'KYBgnHDZNwc', title: 'קבוצת מוש' },
     { type: 'youtube', id: 'v1YN-4oEpW0', title: 'קבוצת זיתוני' },
     { type: 'youtube', id: 'Pg8jwGg1bTY', title: 'במרחבי השרון' },
-    { type: 'youtube', id: 'VfnSJ_C6uX8', title: 'וידה · פרסומת חנוכה' },
-    { type: 'youtube', id: 'j1OGZ7FskdY', title: 'DREAM · יפן' },
-    { type: 'youtube', id: '-Kaam9-ZiDs', title: 'DREAM · נדל״ן' },
+    { type: 'youtube', id: 'VfnSJ_C6uX8', title: 'וידה' },
+    { type: 'youtube', id: 'j1OGZ7FskdY', title: 'DREAM' },
+    { type: 'youtube', id: '-Kaam9-ZiDs', title: 'DREAM' },
     { type: 'youtube', id: 'snsi7x1d80s', title: 'ברודצקי · Bi Goshen' },
-    { type: 'youtube', id: 'FiVAkCGuBtI', title: 'קבוצת זיתוני', wide: true },
   ],
 
   // לפני ואחרי. אפשר להוסיף עוד זוגות.

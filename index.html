@@ -86,8 +86,10 @@
       .hero-media::before { top: -12px; left: -12px; width: 60px; height: 60px; border-width: 6px; }
     }
 
+    .intro-sec { padding: 0 0 3.5rem; }
+    .intro-sec .explainer { max-width: 960px; margin: 0 auto; }
     .clients-strip { padding: 3rem 0 2.5rem; text-align: center; }
-    .clients-strip h2 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 1.2rem; }
+    .clients-strip h2 { font-size: 1.1rem; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 1.2rem; }
     .client-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; max-width: 900px; margin: 0 auto; list-style: none; }
     .client-tiles li { background: #fff; border: 1px solid var(--line); border-radius: 6px; height: 96px; display: flex; align-items: center; justify-content: center; padding: 0.8rem 1rem; }
     .client-tiles span { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
@@ -352,11 +354,10 @@
   <div class="wrap nav-in">
     <a href="#top" class="brand"><img src="images/logo.png" alt="Dream Production" width="385" height="144" /></a>
     <ul class="nav-links">
-      <li><a href="#work">עבודות</a></li>
+      <li><a href="#clients">עבודות</a></li>
       <li><a href="#renewal">התחדשות עירונית</a></li>
       <li><a href="#services">שירותים</a></li>
       <li><a href="#pricing">מחירים</a></li>
-      <li><a href="#about">אודות</a></li>
     </ul>
     <a href="#contact" class="btn btn-solid nav-cta">קבלו הצעה</a>
   </div>
@@ -371,10 +372,9 @@
       <div class="wrap fly-step on" data-from="0" data-to="0.3">
         <span class="eyebrow">פרסומות AI ליזמי נדל״ן</span>
         <h1>שהדיירים והקונים יראו את הבית שלהם, לא עוד מגדל.</h1>
-        <p>פרסומות לפרויקטים שעוד לא נבנו.</p>
         <div class="hero-ctas static-only">
           <a href="https://api.whatsapp.com/send?phone=972503838810&text=%D7%94%D7%99%D7%99%20%D7%A9%D7%9C%D7%99%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%9C%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98" class="btn btn-solid" target="_blank" rel="noopener">דברו איתי בוואטסאפ <i class="fas fa-arrow-left"></i></a>
-          <a href="#work" class="btn btn-ghost">לצפייה בפרסומות</a>
+          <a href="#clients" class="btn btn-ghost">לצפייה בפרסומות</a>
         </div>
       </div>
       <div class="wrap fly-step" data-from="0.3" data-to="0.68">
@@ -388,7 +388,7 @@
         
         <div class="hero-ctas">
           <a href="#contact" class="btn btn-solid">קבלו הצעה לפרויקט <i class="fas fa-arrow-left"></i></a>
-          <a href="#work" class="btn btn-ghost">לצפייה בפרסומות</a>
+          <a href="#clients" class="btn btn-ghost">לצפייה בפרסומות</a>
         </div>
       </div>
     </div>
@@ -397,38 +397,9 @@
   </div>
 </section>
 
-<div class="strip">
-  <ul class="wrap">
-    <li>יזמי התחדשות עירונית</li>
-    <li>חברות בנייה</li>
-    <li>משרדי שיווק ומכירות</li>
-    <li>אדריכלים</li>
-  </ul>
-</div>
-
-<section class="sec soft" id="explainer-sec">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">בקצרה</span>
-      <h2>מי אנחנו</h2>
-    </div>
-    <div class="explainer reveal"><video id="explainer" controls playsinline preload="none"></video></div>
-  </div>
-</section>
-
-<section class="sec" id="clients" hidden>
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>ככה נראה פרויקט<br/>שעוד לא נבנה</h2>
-      <span class="eyebrow" style="margin:1.4rem 0 0">עבודות</span>
-    </div>
-    <div class="more-videos" id="moreVideos" hidden></div>
-  </div>
-</section>
-
 <section class="clients-strip" aria-label="לקוחות">
   <div class="wrap">
-    <h2>עבדנו עם</h2>
+    <h2>בין לקוחותינו</h2>
     <ul class="client-tiles">
       <li><span>ברודצקי</span></li>
       <li><span>בי גושן</span></li>
@@ -440,46 +411,21 @@
   </div>
 </section>
 
-<section class="sec" id="work">
+<section class="intro-sec" id="explainer-sec">
   <div class="wrap">
-    <div class="promo-wrap">
-      <div class="promo-copy reveal">
-        <span class="eyebrow">מה אני עושה</span>
-        <h2>מתוכנית לפרסומת,<br />בסרטון אחד</h2>
-        <p>הופכים תוכניות והדמיות לפרסומת קולנועית שמראה את הבית והחיים בו, עוד לפני שהבניין נבנה.</p>
-        <a class="btn btn-solid" href="#contact">קבלו הצעה לפרויקט</a>
-      </div>
-      <div class="feature reveal" id="feature" hidden></div>
-    </div>
-    <div class="works" id="gallery"></div>
+    <div class="explainer reveal"><video id="explainer" controls playsinline preload="none"></video></div>
   </div>
 </section>
 
-<section class="sec soft" id="steps">
+
+<section class="sec" id="clients" hidden>
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">ככה זה מתחיל</span>
-      <h2>מתמונות פשוטות<br/>לפרסומת שמוכרת</h2>
+      <h2>חלק מהעבודות שלנו</h2>
     </div>
-    <div class="steps-wrap reveal">
-      <div class="steps-vid"><video src="media/reels/luxury.mp4" poster="media/reels/luxury.jpg" controls playsinline preload="none"></video></div>
-      <div>
-        <p class="steps-lead">הלקוח שולח תמונות פשוטות של הפרויקט. אני מכניס להן חיים: תנועה, אור ואנשים שגרים בתוכן. ככה נולדת פרסומת שנוגעת ברגש, ורגש הוא מה שגורם לקונה להתאהב ולקנות.</p>
-        <p class="steps-arrow">הלוקיישנים שמהם התחלנו</p>
-        <div class="steps-stills">
-          <figure><img src="media/bangkok/1.jpg" width="540" height="956" alt="כניסה לוילה" loading="lazy" /><figcaption>הכניסה</figcaption></figure>
-          <figure><img src="media/bangkok/2.jpg" width="540" height="956" alt="בריכה וחזית הבית" loading="lazy" /><figcaption>הבריכה</figcaption></figure>
-          <figure><img src="media/bangkok/3.jpg" width="540" height="956" alt="סלון עם נוף לבריכה" loading="lazy" /><figcaption>הסלון</figcaption></figure>
-          <figure><img src="media/bangkok/5.jpg" width="540" height="956" alt="מטבח פתוח לגינה" loading="lazy" /><figcaption>המטבח</figcaption></figure>
-        </div>
-      </div>
-    </div>
+    <div class="more-videos" id="moreVideos" hidden></div>
   </div>
 </section>
-
-
-
-
 
 <section class="sec soft" id="renewal">
   <div class="wrap">
@@ -505,23 +451,20 @@
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">שירותים</span>
-      <h2>מה אני עושה</h2>
+      <h2>מה אנחנו עושים</h2>
     </div>
     <div class="services reveal">
       <div class="svc">
         <i class="fas fa-film"></i>
         <h3>פרסומת לפרויקט</h3>
-        <p>הבניין, השכונה והחיים בתוכם, בסרטון אחד לרשתות ולמשרד המכירות.</p>
       </div>
       <div class="svc">
         <i class="fas fa-people-group"></i>
         <h3>״לפני ואחרי״ לדיירים</h3>
-        <p>הבניין החדש באותה זווית של הרחוב הקיים. הדייר רואה מה הוא מקבל לפני שהוא חותם.</p>
       </div>
       <div class="svc">
         <i class="fas fa-plane"></i>
         <h3>סרטון מעוף אל תוך הדירה</h3>
-        <p>מצלמה אחת, מהרחוב ועד הסלון.</p>
       </div>
     </div>
   </div>
@@ -543,18 +486,6 @@
   </div>
 </section>
 
-<section class="sec" id="about">
-  <div class="wrap about">
-    <img src="images/me.png" width="1100" height="825" alt="שליו רביבו" loading="lazy" class="reveal" />
-    <div class="reveal">
-      <span class="eyebrow">מי אני</span>
-      <h2>היי, אני שליו רביבו</h2>
-      <p><strong>אני יוצר פרסומות לנדל״ן.</strong></p>
-      <p>כל פרויקט עובר דרכי, מהתסריט ועד הפריים האחרון. אתם עובדים מול כתובת אחת.</p>
-    </div>
-  </div>
-</section>
-
 <section class="sec soft" id="faq">
   <div class="wrap">
     <div class="head reveal">
@@ -568,7 +499,7 @@
       </details>
       <details>
         <summary>יש לנו כנס דיירים או השקה בתאריך קבוע. אפשר להספיק?</summary>
-        <p>ספרו לי את התאריך כבר בהודעה הראשונה. אגיד לכם בכנות אם אפשר, ומה ריאלי להכין בזמן.</p>
+        <p>ספרו לנו את התאריך כבר בהודעה הראשונה. נגיד לכם בכנות אם אפשר, ומה ריאלי להכין בזמן.</p>
       </details>
       <details>
         <summary>מתי זה מוכן?</summary>
@@ -580,7 +511,7 @@
       </details>
       <details>
         <summary>אנחנו חברה גדולה עם הרבה פרויקטים. אתם מסוגלים לעמוד בהיקף?</summary>
-        <p>כן. אני מנהל כל פרויקט, ושני יוצרים מהצוות שלי מצטרפים לפי ההיקף, כך שאפשר להריץ כמה פרויקטים במקביל. תמיד תהיה לכם כתובת אחת.</p>
+        <p>כן. כל פרויקט מנוהל מול איש קשר אחד, ויוצרים נוספים מהצוות מצטרפים לפי ההיקף, כך שאפשר להריץ כמה פרויקטים במקביל.</p>
       </details>
     </div>
   </div>
@@ -591,7 +522,7 @@
     <div class="contact-side reveal">
       <span class="eyebrow">יצירת קשר</span>
       <h2>יש כנס דיירים<br/>או השקה בקרוב?</h2>
-      <p>ספרו לי על הפרויקט ומתי צריך את החומר.</p>
+      <p>ספרו לנו על הפרויקט ומתי צריך את החומר.</p>
       <div class="contact-links">
         <a href="https://api.whatsapp.com/send?phone=972503838810&text=%D7%94%D7%99%D7%99%20%D7%A9%D7%9C%D7%99%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%9C%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>וואטסאפ: 050-3838810</a>
         <a href="https://www.instagram.com/shalev_ai.revivo/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i>@shalev_ai.revivo</a>
@@ -626,13 +557,13 @@
           <div class="err" id="roleErr">נא לבחור סוג פעילות</div>
         </div>
         <button class="btn btn-solid" type="submit" id="submitBtn">קבלו הצעה</button>
-        <p style="font-size:0.9rem;color:var(--muted);margin-top:0.7rem">אחזור אליכם בימי עבודה · ללא התחייבות</p>
-        <p id="formErr" role="alert" style="display:none;color:#b3261e;margin-top:0.7rem">משהו השתבש. נסו שוב, או כתבו לי בוואטסאפ.</p>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0.7rem">נחזור אליכם בימי עבודה · ללא התחייבות</p>
+        <p id="formErr" role="alert" style="display:none;color:#b3261e;margin-top:0.7rem">משהו השתבש. נסו שוב, או כתבו לנו בוואטסאפ.</p>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.9rem">הפרטים ישמשו רק כדי לחזור אליכם. בשליחת הטופס אתם מאשרים שניצור איתכם קשר. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="success" id="success">
         <h3>הפנייה התקבלה</h3>
-        <p>קיבלתי. אחזור אליכם בימי עבודה.</p>
+        <p>קיבלנו. נחזור אליכם בימי עבודה.</p>
       </div>
     </div>
   </div>
@@ -769,10 +700,10 @@
       openModal(g.type === 'video' ? '<video src="' + esc(g.src) + '" controls autoplay playsinline style="max-width:100%;max-height:90vh"></video>' : '<img src="' + esc(g.src) + '" alt="' + esc(g.title) + '">');
     });
     gal.appendChild(fig);
-    document.getElementById('work').hidden = false;
+    (document.getElementById('work') || {}).hidden = false;
     watchVideos(fig);
   }
-  document.getElementById('work').hidden = true;
+  (document.getElementById('work') || {}).hidden = true;
   (M.gallery || []).forEach(function (g) { addWork(g, false); });
 
   // Compare names loosely: ignore spaces, underscores and quote marks (נדלן = נדל״ן = נדל"ן).
@@ -788,7 +719,7 @@
       fb.setAttribute('aria-label', fv.muted ? 'הפעלת סאונד' : 'כיבוי סאונד');
       if (!fv.muted) { fv.volume = 1; var pl = fv.play(); if (pl && pl.catch) pl.catch(function () {}); }
     });
-    box.hidden = false; box.classList.add('in'); document.getElementById('work').hidden = false;
+    box.hidden = false; box.classList.add('in'); (document.getElementById('work') || {}).hidden = false;
     watchVideos(box);
   }
   var moreCount = 0;
@@ -821,25 +752,7 @@
   if (M.featured) setFeature(M.featured);
   (M.moreVideos || []).forEach(function (v) { addMoreVideo(v); });
 
-  // Files uploaded to media/works on GitHub appear here by themselves, sorted by file name.
-  // A file named "מגדל בתל אביב - הדמיית חוץ.jpg" gets the title and subtitle from its name.
-  var WORKS_API = 'https://api.github.com/repos/pillowlife2000-creator/-my-site/contents/media/works';
-  fetch(WORKS_API).then(function (r) { return r.ok ? r.json() : []; }).then(function (files) {
-    (files || []).filter(function (f) { return f.type === 'file'; })
-      .sort(function (a, b) { return a.name.localeCompare(b.name, 'he', { numeric: true }); })
-      .forEach(function (f) {
-        var ext = (f.name.split('.').pop() || '').toLowerCase();
-        var type = /^(mp4|webm|mov|m4v)$/.test(ext) ? 'video' : (/^(jpe?g|png|webp|gif|avif)$/.test(ext) ? 'image' : null);
-        if (!type) return;
-        var base = f.name.replace(/\.[^.]+$/, '').replace(/^\d+[\s._-]+/, '');
-        var parts = base.split(' - '), title = parts[0].replace(/[_]+/g, ' ').trim(), sub = (parts[1] || '').trim();
-        if (/^(img|dsc|vid|pxl|whatsapp|screenshot|photo|video)[\s_-]*\d/i.test(title) || /^\d+$/.test(title)) { title = ''; sub = ''; }
-        var src = 'media/works/' + f.name;
-        if (type === 'video' && M.featuredName && norm(f.name).indexOf(norm(M.featuredName)) !== -1) setFeature(src);
-        else if (type === 'video') addMoreVideo({ src: src, title: title });
-        else addWork({ type: type, src: src, title: title, sub: sub }, true);
-      });
-  }).catch(function () {});
+
 
   // ── Before / after ──
   var baWrap = document.getElementById('baWrap');
