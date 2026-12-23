@@ -107,6 +107,28 @@
     .feature { position: relative; width: min(460px, calc(82vh * 9 / 16)); max-width: 100%; margin: 0 auto 2rem; border-radius: 4px; overflow: hidden; }
     .feature video { display: block; width: 100%; height: auto; }
     .feature::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; width: 72px; height: 72px; border-top: 6px solid var(--teal); border-left: 6px solid var(--teal); pointer-events: none; }
+    .head { text-align: center; }
+    .svc-note { max-width: 720px; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
+    .hero-loop { object-fit: cover; }
+    .works-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
+    .works-rows { --h: 220px; display: grid; gap: 1.4rem; margin-top: 0.5rem; }
+    .w-marquee { direction: ltr; overflow: hidden; padding: 0.3rem 0 0.2rem; }
+    .w-track { display: flex; align-items: flex-start; gap: 0.8rem; width: max-content; list-style: none; padding: 0 0.4rem; margin: 0; }
+    .w-marquee.l .w-track { animation: w-left 80s linear infinite; }
+    .w-marquee.r .w-track { animation: w-right 80s linear infinite; }
+    .w-marquee:hover .w-track, .works-rows.paused .w-track { animation-play-state: paused; }
+    @keyframes w-left { to { transform: translateX(-50%); } }
+    @keyframes w-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .w-card { flex: none; width: calc(var(--h) * 9 / 16); text-align: center; }
+    .w-card.wide { width: calc(var(--h) * 16 / 9); }
+    .w-media { position: relative; height: var(--h); border-radius: 14px; overflow: hidden; background: var(--ink); box-shadow: 0 14px 30px -16px rgba(31,31,27,0.5); }
+    .w-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .w-card p { margin: 0.6rem 0 0; font-weight: 600; font-size: 0.98rem; line-height: 1.3; direction: rtl; }
+    .w-snd { position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(20,20,18,0.62); color: #fff; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(6px); }
+    .w-snd[aria-pressed="true"] { background: var(--teal); }
+    .w-snd:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    @media (min-width: 900px) { .works-rows { --h: 340px; gap: 1.8rem; } .w-track { gap: 1.1rem; } }
+    @media (prefers-reduced-motion: reduce) { .w-marquee { overflow-x: auto; } .w-marquee .w-track { animation: none !important; } .w-card[aria-hidden] { display: none; } }
     .more-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; max-width: 1000px; margin: 0 auto; }
     .more-videos figure { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 0; }
     .more-videos figure.extra { display: none; }
@@ -369,12 +391,13 @@
 
 <section class="fly" id="top" aria-label="סיור וירטואלי בפרויקט">
   <div class="fly-stick">
-    <picture><source media="(max-width: 900px)" srcset="media/hero/poster-m.jpg" /><img class="fly-poster" id="flyPoster" src="media/hero/poster.jpg" width="1920" height="1072" alt="הדמיית מגדל מגורים מהרחוב" fetchpriority="high" /></picture>
+    <picture><source media="(max-width: 900px)" srcset="media/hero/poster-m.jpg" /><img class="fly-poster" id="flyPoster" src="media/hero/poster.jpg" width="1920" height="1072" alt="" role="presentation" fetchpriority="high" /></picture>
     <video id="flyVideo" muted playsinline preload="none" aria-hidden="true" hidden></video>
+    <video id="heroLoop" class="hero-loop" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="fly-shade"></div>
     <div class="fly-copy">
       <div class="wrap fly-step on" data-from="0" data-to="0.3">
-        <span class="eyebrow">פרסומות AI ליזמי נדל״ן</span>
+        <span class="eyebrow">הפקת פרסומות לנדל״ן</span>
         <h1>שהדיירים והקונים יראו את הבית שלהם, לא עוד מגדל.</h1>
         <div class="hero-ctas static-only">
           <a href="https://api.whatsapp.com/send?phone=972503838810&text=%D7%94%D7%99%D7%99%20%D7%A9%D7%9C%D7%99%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%9C%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98" class="btn btn-solid" target="_blank" rel="noopener">דברו איתי בוואטסאפ <i class="fas fa-arrow-left"></i></a>
@@ -428,13 +451,13 @@
 </section>
 
 
-<section class="sec" id="clients" hidden>
+<section class="sec works-sec" id="clients" hidden>
   <div class="wrap">
     <div class="head reveal">
       <h2>חלק מהעבודות שלנו</h2>
     </div>
-    <div class="more-videos" id="moreVideos" hidden></div>
   </div>
+  <div class="works-rows" id="worksRows"></div>
 </section>
 
 <section class="sec soft" id="renewal">
@@ -467,16 +490,20 @@
       <div class="svc">
         <i class="fas fa-film"></i>
         <h3>פרסומת לפרויקט</h3>
+        <p>סרטון קולנועי שמראה את הבניין, השכונה והחיים בתוכם: משפחות, אור ודירות מלאות חיים. מוכן לרשתות החברתיות, למשרד המכירות ולכנסי דיירים.</p>
       </div>
       <div class="svc">
         <i class="fas fa-people-group"></i>
         <h3>״לפני ואחרי״ לדיירים</h3>
+        <p>הבניין החדש באותה זווית של הרחוב הקיים. הדייר רואה מה הוא מקבל לפני שהוא חותם, וההחלטה נעשית קלה.</p>
       </div>
       <div class="svc">
         <i class="fas fa-plane"></i>
         <h3>סרטון מעוף אל תוך הדירה</h3>
+        <p>תנועת מצלמה אחת מהרחוב, דרך הבניין ועד הסלון, כך שהקונה נכנס לדירה עוד לפני שנבנתה.</p>
       </div>
     </div>
+    <p class="svc-note">הפקה מלאה, מתסריט וקונספט ועד הפריים האחרון: שוטים, קריינות, סאונד ועריכה.</p>
   </div>
 </section>
 
@@ -490,8 +517,7 @@
       <div class="price"><h3>פרסומת עד 30 שניות</h3><b dir="ltr">₪2,900–3,900</b><small>+ מע״מ</small></div>
       <div class="price"><h3>פרסומת עד 60 שניות</h3><b dir="ltr">₪5,200–7,000</b><small>+ מע״מ</small></div>
     </div>
-    <p class="price-note">כולל שוטים, קריינות, סאונד ועריכה · 2 סבבי תיקונים · 50% מקדמה · תסריט וקונספט כלולים</p>
-    <p class="price-note">המחיר בתוך הטווח נקבע לפי מספר השוטים, אורך הסרטון, רמת הפירוט והחבילה, ולפי מספר הסרטונים בהזמנה.</p>
+    <p class="price-note">התמחור נקבע לפי היקף ההפקה: אורך הסרטון, מספר השוטים, רמת הפירוט ומספר הסרטונים בהזמנה.</p>
     <p class="price-note"><a class="btn btn-solid" href="#contact">קבלו הצעה לפרויקט</a></p>
   </div>
 </section>
@@ -508,20 +534,12 @@
         <p>כל פריים נבדק ומתוקן ידנית, לפי התוכניות והמפרט שלכם, עד שהוא נראה כמו הפרויקט האמיתי. את התוצאה אפשר לראות בעבודות למעלה.</p>
       </details>
       <details>
+        <summary>מתי זה מוכן?</summary>
+        <p>מתחילת העבודה ועד 3 ימי עסקים, בהתאם לגודל הפרויקט.</p>
+      </details>
+      <details>
         <summary>יש לנו כנס דיירים או השקה בתאריך קבוע. אפשר להספיק?</summary>
         <p>ספרו לנו את התאריך כבר בהודעה הראשונה. נגיד לכם בכנות אם אפשר, ומה ריאלי להכין בזמן.</p>
-      </details>
-      <details>
-        <summary>מתי זה מוכן?</summary>
-        <p>3 ימי עסקים מרגע תחילת העבודה.</p>
-      </details>
-      <details>
-        <summary>כמה תיקונים יש ואיך משלמים?</summary>
-        <p>שני סבבי תיקונים כלולים במחיר. 50% מקדמה לפני תחילת העבודה, ו-50% יתרה עם אישור הגרסה הסופית.</p>
-      </details>
-      <details>
-        <summary>אנחנו חברה גדולה עם הרבה פרויקטים. אתם מסוגלים לעמוד בהיקף?</summary>
-        <p>כן. כל פרויקט מנוהל מול איש קשר אחד, ויוצרים נוספים מהצוות מצטרפים לפי ההיקף, כך שאפשר להריץ כמה פרויקטים במקביל.</p>
       </details>
     </div>
   </div>
@@ -732,35 +750,57 @@
     box.hidden = false; box.classList.add('in'); (document.getElementById('work') || {}).hidden = false;
     watchVideos(box);
   }
-  var moreCount = 0;
-  function addMoreVideo(item) {
-    var wrap = document.getElementById('moreVideos');
-    moreCount++;
-    var extra = moreCount > 5, cls = (extra ? 'extra' : '') + (item.wide ? ' wide' : '');
-    var f = el('figure', cls.trim() ? { 'class': cls.trim() } : {});
-    if (item.type === 'youtube') {
-      // Poster and play button first; the YouTube player loads only on click.
-      f.innerHTML = '<button type="button" class="yt-play" data-id="' + esc(item.id) + '" aria-label="ניגון: ' + esc(item.title || 'סרטון') + '">'
-        + '<img src="media/yt/' + esc(item.id) + '.jpg" alt="' + esc(item.title || '') + '" width="' + (item.wide ? 960 : 405) + '" height="' + (item.wide ? 540 : 720) + '" loading="lazy" /><i class="fas fa-play"></i></button>'
-        + (item.title ? '<figcaption>' + esc(item.title) + '</figcaption>' : '');
-    } else {
-      f.innerHTML = '<video src="' + esc(item.src) + '"' + (item.poster ? ' poster="' + esc(item.poster) + '"' : '') + ' controls playsinline preload="none"></video>' + (item.title ? '<figcaption>' + esc(item.title) + '</figcaption>' : '');
+  // ── Works: two marquee rows (one moves left, one right). Videos autoplay muted when visible; a button turns the sound on. ──
+  var worksReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function buildWorks() {
+    var rows = document.getElementById('worksRows'), list = M.moreVideos || [];
+    if (!list.length) return;
+    [0, 1].forEach(function (ri) {
+      var mine = list.filter(function (v) { return (v.row || 0) === ri; });
+      if (!mine.length) return;
+      var wrap = el('div', { 'class': 'w-marquee ' + (ri === 0 ? 'l' : 'r') }), track = el('ul', { 'class': 'w-track' });
+      function card(v, clone) {
+        var li = el('li', { 'class': 'w-card' + (v.wide ? ' wide' : '') });
+        if (clone) li.setAttribute('aria-hidden', 'true');
+        li.innerHTML = '<div class="w-media"><video data-src="' + esc(v.src) + '" poster="' + esc(v.poster || '') + '" muted loop playsinline preload="none" aria-label="' + esc(v.title || '') + '"></video>'
+          + '<button type="button" class="w-snd" aria-pressed="false" aria-label="הפעלת קול: ' + esc(v.title || '') + '"' + (clone ? ' tabindex="-1"' : '') + '><i class="fas fa-volume-xmark"></i></button></div>'
+          + '<p>' + esc(v.title || '') + '</p>';
+        return li;
+      }
+      mine.forEach(function (v) { track.appendChild(card(v, false)); });
+      if (!worksReduce) mine.forEach(function (v) { track.appendChild(card(v, true)); });
+      wrap.appendChild(track); rows.appendChild(wrap);
+    });
+    rows.hidden = false; document.getElementById('clients').hidden = false;
+    var vids = rows.querySelectorAll('video');
+    function load(v) { if (!v.getAttribute('src')) v.src = v.dataset.src; }
+    if ('IntersectionObserver' in window) {
+      var wio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { load(v); if (!worksReduce) v.play().catch(function () {}); }
+          else { v.pause(); if (!v.muted) setSound(v, false); }
+        });
+      }, { threshold: 0.35 });
+      vids.forEach(function (v) { wio.observe(v); });
+    } else { vids.forEach(function (v) { load(v); v.play().catch(function () {}); }); }
+    function setSound(v, on) {
+      var btn = v.parentNode.querySelector('.w-snd');
+      v.muted = !on; btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.querySelector('i').className = on ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
+      btn.setAttribute('aria-label', (on ? 'כיבוי קול: ' : 'הפעלת קול: ') + (v.getAttribute('aria-label') || ''));
     }
-    wrap.appendChild(f); wrap.hidden = false; document.getElementById('clients').hidden = false;
-    if (extra && !document.getElementById('moreBtn')) {
-      var btn = el('button', { 'class': 'btn btn-ghost more-btn', id: 'moreBtn', type: 'button' });
-      btn.textContent = 'עוד עבודות';
-      btn.addEventListener('click', function () { wrap.classList.add('all'); wrap.querySelectorAll('.extra video').forEach(function (v) { v.preload = 'metadata'; }); btn.remove(); });
-      wrap.parentNode.insertBefore(btn, wrap.nextSibling);
-    }
+    rows.addEventListener('click', function (e) {
+      var btn = e.target.closest('.w-snd'); if (!btn) return;
+      var v = btn.parentNode.querySelector('video'), turnOn = v.muted;
+      vids.forEach(function (o) { if (o !== v && !o.muted) setSound(o, false); });
+      load(v); setSound(v, turnOn);
+      if (turnOn) { v.currentTime = 0; v.play().catch(function () {}); }
+      rows.classList.toggle('paused', turnOn);
+    });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { vids.forEach(function (o) { if (!o.muted) setSound(o, false); }); rows.classList.remove('paused'); } });
   }
-  document.getElementById('moreVideos').addEventListener('click', function (e) {
-    var b = e.target.closest('.yt-play'); if (!b) return;
-    var f = b.parentNode, fc = f.querySelector('figcaption'), cap = fc ? fc.outerHTML : '';
-    f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.id) + '?autoplay=1&rel=0&playsinline=1" title="סרטון" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>' + cap;
-  });
-  if (M.featured) setFeature(M.featured);
-  (M.moreVideos || []).forEach(function (v) { addMoreVideo(v); });
+  buildWorks();
 
 
 
@@ -814,6 +854,19 @@
   (function () {
     var t = document.querySelector('.marquee-track'); if (!t) return;
     Array.prototype.slice.call(t.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; c.querySelector('img').loading = 'eager'; t.appendChild(c); });
+  })();
+
+  // Hero background loop: the poster shows first, the short silent loop loads after the page is ready.
+  (function () {
+    var v = document.getElementById('heroLoop');
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function go() {
+      v.src = window.innerWidth < 900 ? 'media/hero/loop-m.mp4' : 'media/hero/loop-d.mp4';
+      v.addEventListener('loadeddata', function () { v.classList.add('ready'); v.play().catch(function () {}); }, { once: true });
+      v.load();
+    }
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!v.getAttribute('src')) return; if (es[0].isIntersecting) v.play().catch(function () {}); else v.pause(); }).observe(v);
   })();
 
   watchVideos(document);
