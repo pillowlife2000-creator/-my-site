@@ -322,6 +322,12 @@
     .reels figure { aspect-ratio: 9 / 16; background: var(--ink); border-radius: 4px; overflow: hidden; position: relative; }
     .reels video, .reels iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
     .reels figcaption { pointer-events: none; position: absolute; bottom: 0; right: 0; left: 0; padding: 1.2rem 0.9rem 0.7rem; color: #fff; font-size: 0.9rem; background: linear-gradient(0deg, rgba(31,31,27,0.85), transparent); }
+    .reels figure.wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; max-width: 960px; width: 100%; margin: 0 auto; }
+    .yt-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--ink); cursor: pointer; display: block; }
+    .yt-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yt-play i { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.92); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; padding-left: 4px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+    .yt-play:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+    @media (max-width: 600px) { .reels { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .reels figcaption { font-size: 0.85rem; padding: 1rem 0.6rem 0.55rem; } .yt-play i { width: 48px; height: 48px; font-size: 1rem; } }
     .ba-wrap { display: grid; gap: 2rem; }
     .ba-title { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 3rem; }
@@ -828,11 +834,22 @@
   var reels = document.getElementById('reels');
   (M.reels || []).forEach(function (r) {
     var f = el('figure');
-    f.innerHTML = (r.type === 'youtube'
-      ? '<iframe src="https://www.youtube.com/embed/' + esc(r.id) + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'
-      : '<video src="' + esc(r.src) + '"' + (r.poster ? ' poster="' + esc(r.poster) + '"' : '') + ' controls playsinline preload="none"></video>')
-      + (r.title ? '<figcaption>' + esc(r.title) + '</figcaption>' : '');
+    if (r.wide) f.className = 'wide';
+    if (r.type === 'youtube') {
+      // Facade: a poster and a play button; the YouTube player loads only on click.
+      f.innerHTML = '<button type="button" class="yt-play" data-id="' + esc(r.id) + '" aria-label="ניגון: ' + esc(r.title || 'סרטון') + '">'
+        + '<img src="media/yt/' + esc(r.id) + '.jpg" alt="' + esc(r.title || '') + '" width="' + (r.wide ? 960 : 405) + '" height="' + (r.wide ? 540 : 720) + '" loading="lazy" /><i class="fas fa-play"></i></button>'
+        + (r.title ? '<figcaption>' + esc(r.title) + '</figcaption>' : '');
+    } else {
+      f.innerHTML = '<video src="' + esc(r.src) + '"' + (r.poster ? ' poster="' + esc(r.poster) + '"' : '') + ' controls playsinline preload="none"></video>'
+        + (r.title ? '<figcaption>' + esc(r.title) + '</figcaption>' : '');
+    }
     reels.appendChild(f);
+  });
+  reels.addEventListener('click', function (e) {
+    var b = e.target.closest('.yt-play'); if (!b) return;
+    var f = b.parentNode, fc = f.querySelector('figcaption'); if (fc) fc.remove();
+    f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.id) + '?autoplay=1&rel=0&playsinline=1" title="סרטון" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
   });
   if ((M.reels || []).length) {
     document.getElementById('reelsSec').hidden = false;
