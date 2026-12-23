@@ -108,27 +108,31 @@
     .feature video { display: block; width: 100%; height: auto; }
     .feature::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; width: 72px; height: 72px; border-top: 6px solid var(--teal); border-left: 6px solid var(--teal); pointer-events: none; }
     .head { text-align: center; }
+    .svc p strong, .head .lead strong { color: var(--ink); font-weight: 700; }
     .head .lead { max-width: 680px; margin: 1rem auto 0; color: var(--muted); font-size: 1.1rem; line-height: 1.7; }
     .assembly { max-width: 960px; margin: 0 auto; }
     .assembly video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 14px; box-shadow: 0 22px 46px -24px rgba(31,31,27,0.55); }
     .assembly figcaption { margin-top: 0.8rem; text-align: center; font-weight: 600; }
+    @media (max-width: 700px) { .services { grid-template-columns: 1fr; } }
     .svc-note { max-width: 720px; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
     .hero-loop { object-fit: cover; }
     .works-sec { padding-left: 0; padding-right: 0; overflow: hidden; }
-    .works-rows { --h: 250px; display: grid; gap: 1.4rem; margin-top: 0.5rem; }
-    .w-strip { direction: rtl; display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 0.3rem 1.2rem 0.6rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .w-strip::-webkit-scrollbar { display: none; }
-    .w-strip::before, .w-strip::after { content: ''; flex: none; width: 0.4rem; }
-    .w-card { flex: none; width: calc(var(--h) * 9 / 16); text-align: center; scroll-snap-align: start; }
-    .w-card.wide { width: calc(var(--h) * 16 / 9); }
-    .w-media { position: relative; height: var(--h); border-radius: 14px; overflow: hidden; background: #e9e8e4; box-shadow: 0 14px 30px -16px rgba(31,31,27,0.5); }
-    .w-media img, .w-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .w-card p { margin: 0.6rem 0 0; font-weight: 600; font-size: 0.98rem; line-height: 1.3; }
-    .w-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: linear-gradient(0deg, rgba(20,20,18,0.28), transparent 45%); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .works-rows { --h: 250px; display: grid; gap: 1.2rem; margin-top: 0.5rem; }
+    .w-marquee { direction: ltr; overflow: hidden; padding: 0.4rem 0 0.2rem; }
+    .w-track { display: flex; align-items: flex-start; gap: 0.8rem; width: max-content; padding: 0 0.4rem; will-change: transform; }
+    .w-marquee.l .w-track { animation: w-left var(--dur, 60s) linear infinite; }
+    .w-marquee.r .w-track { animation: w-right var(--dur, 60s) linear infinite; }
+    .w-marquee:hover .w-track, .works-rows.paused .w-track { animation-play-state: paused; }
+    @keyframes w-left { to { transform: translateX(-50%); } }
+    @keyframes w-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .w-card { flex: none; width: calc(var(--h) * 9 / 16); text-align: center; }
+    .w-media { position: relative; height: var(--h); border-radius: 16px; overflow: hidden; background: #e9e8e4; box-shadow: 0 16px 34px -16px rgba(31,31,27,0.55); }
+    .w-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .w-card p { margin: 0.6rem 0 0; font-weight: 600; font-size: 0.98rem; line-height: 1.3; direction: rtl; }
+    .w-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: linear-gradient(0deg, rgba(20,20,18,0.35), transparent 50%); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .w-play i { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.92); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; padding-left: 3px; box-shadow: 0 6px 22px rgba(0,0,0,0.3); }
     .w-play:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
-    .w-hint { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0.2rem 0 0; }
-    @media (min-width: 900px) { .works-rows { --h: 340px; gap: 1.8rem; } .w-strip { gap: 1.1rem; padding: 0.3rem 2rem 0.6rem; } }
+    .modal .vplayer { width: min(430px, 100%); max-height: 90vh; border-radius: 12px; background: #000; }
     .more-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; max-width: 1000px; margin: 0 auto; }
     .more-videos figure { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 0; }
     .more-videos figure.extra { display: none; }
@@ -175,7 +179,7 @@
     .ba-tag.l { left: 1rem; } .ba-tag.r { right: 1rem; }
 
     /* SERVICES */
-    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+    .services { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 860px; margin-left: auto; margin-right: auto; gap: 1.25rem; }
     .svc { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 2.25rem 1.9rem; transition: border-color 0.2s, transform 0.2s; }
     .svc:hover { border-color: var(--teal); transform: translateY(-3px); }
     .svc i { color: var(--teal); font-size: 1.5rem; margin-bottom: 1.25rem; }
@@ -465,7 +469,7 @@
     <div class="head reveal">
       <span class="eyebrow">התחדשות עירונית</span>
       <h2>מה הדיירים רואים באסיפה?</h2>
-      <p class="lead">עיר לא רק גדלה, היא מתחדשת. לפני שדיירים חותמים על התחדשות עירונית, כמו תמ״א 38 או פינוי־בינוי, הם רוצים להבין מה מחכה להם. סרטון על החיים בבניין ובשכונה החדשה מראה להם את זה באסיפה, בלי שרטוטים.</p>
+      <p class="lead"><strong>עיר לא רק גדלה, היא מתחדשת.</strong> לפני שדיירים חותמים על <strong>התחדשות עירונית</strong>, כמו <strong>תמ״א 38</strong> או <strong>פינוי־בינוי</strong>, הם רוצים להבין <strong>מה מחכה להם</strong>. סרטון על <strong>החיים בבניין ובשכונה החדשה</strong> מראה להם את זה באסיפה, בלי שרטוטים והדמיות מיושנות.</p>
     </div>
     <figure class="assembly reveal">
       <video controls playsinline preload="none" data-poster="media/reels/zeitouni-wide.jpg" aria-label="קבוצת זיתוני, סרטון לכנס דיירים"><source src="media/reels/zeitouni-wide.mp4" type="video/mp4" /></video>
@@ -494,20 +498,14 @@
       <div class="svc">
         <i class="fas fa-film"></i>
         <h3>פרסומת לפרויקט</h3>
-        <p>סרטון קולנועי שמראה את הבניין, השכונה והחיים בתוכם: משפחות, אור ודירות מלאות חיים. מוכן לרשתות החברתיות, למשרד המכירות ולכנסי דיירים.</p>
+        <p>סרטון קולנועי שמראה את <strong>הבניין, השכונה והחיים בתוכם</strong>: משפחות, אור ודירות מלאות חיים. מוכן ל<strong>רשתות החברתיות, למשרד המכירות ולכנסי דיירים</strong>.</p>
       </div>
       <div class="svc">
         <i class="fas fa-people-group"></i>
         <h3>״לפני ואחרי״ לדיירים</h3>
-        <p>הבניין החדש באותה זווית של הרחוב הקיים. הדייר רואה מה הוא מקבל לפני שהוא חותם, וההחלטה נעשית קלה.</p>
-      </div>
-      <div class="svc">
-        <i class="fas fa-plane"></i>
-        <h3>סרטון מעוף אל תוך הדירה</h3>
-        <p>תנועת מצלמה אחת מהרחוב, דרך הבניין ועד הסלון, כך שהקונה נכנס לדירה עוד לפני שנבנתה.</p>
+        <p><strong>הבניין החדש באותה זווית של הרחוב הקיים.</strong> הדייר רואה <strong>מה הוא מקבל</strong> לפני שהוא חותם, וההחלטה נעשית קלה.</p>
       </div>
     </div>
-    <p class="svc-note">הפקה מלאה, מתסריט וקונספט ועד הפריים האחרון: שוטים, קריינות, סאונד ועריכה.</p>
   </div>
 </section>
 
@@ -753,40 +751,41 @@
     box.hidden = false; box.classList.add('in'); (document.getElementById('work') || {}).hidden = false;
     watchVideos(box);
   }
-  // ── Works: two swipeable strips of posters. Nothing downloads until a card is tapped; then only that video loads, with sound. ──
+  // ── Works: two auto-rotating rows (opposite directions) of poster images. A tap opens that video in a player. ──
   function buildWorks() {
     var rows = document.getElementById('worksRows'), list = M.moreVideos || [];
     if (!list.length) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     [0, 1].forEach(function (ri) {
       var mine = list.filter(function (v) { return (v.row || 0) === ri; });
       if (!mine.length) return;
-      var strip = el('div', { 'class': 'w-strip', role: 'list' });
-      mine.forEach(function (v) {
-        var li = el('div', { 'class': 'w-card' + (v.wide ? ' wide' : ''), role: 'listitem' });
-        li.innerHTML = '<div class="w-media"><img src="' + esc(v.poster) + '" alt="' + esc(v.title || '') + '" width="405" height="720" loading="lazy" decoding="async" />'
-          + '<button type="button" class="w-play" data-src="' + esc(v.src) + '" aria-label="ניגון: ' + esc(v.title || '') + '"><i class="fas fa-play"></i></button></div>'
+      var wrap = el('div', { 'class': 'w-marquee ' + (ri === 0 ? 'l' : 'r') }), track = el('div', { 'class': 'w-track' });
+      function card(v, clone) {
+        var c = el('div', { 'class': 'w-card' });
+        if (clone) c.setAttribute('aria-hidden', 'true');
+        c.innerHTML = '<div class="w-media"><img src="' + esc(v.poster) + '" alt="' + (clone ? '' : esc(v.title || '')) + '" width="405" height="720" ' + (clone ? '' : 'loading="lazy" ') + 'decoding="async" />'
+          + '<button type="button" class="w-play" data-src="' + esc(v.src) + '" aria-label="ניגון: ' + esc(v.title || '') + '"' + (clone ? ' tabindex="-1"' : '') + '><i class="fas fa-play"></i></button></div>'
           + '<p>' + esc(v.title || '') + '</p>';
-        strip.appendChild(li);
-      });
-      rows.appendChild(strip);
+        return c;
+      }
+      mine.forEach(function (v) { track.appendChild(card(v, false)); });
+      if (!still) mine.forEach(function (v) { track.appendChild(card(v, true)); });
+      wrap.appendChild(track); rows.appendChild(wrap);
     });
     rows.hidden = false; document.getElementById('clients').hidden = false;
-    var current = null;
-    function restore(card) {
-      var media = card.querySelector('.w-media'), v = media.querySelector('video'); if (!v) return;
-      v.pause(); media.innerHTML = card._orig;
-    }
+    // Constant speed regardless of how many works there are.
+    rows.querySelectorAll('.w-track').forEach(function (t) { var w = t.scrollWidth / 2 || 1200; t.style.setProperty('--dur', Math.round(w / 38) + 's'); });
+    window.addEventListener('load', function () { rows.querySelectorAll('.w-track').forEach(function (t) { var w = t.scrollWidth / 2 || 1200; t.style.setProperty('--dur', Math.round(w / 38) + 's'); }); });
     rows.addEventListener('click', function (e) {
       var b = e.target.closest('.w-play'); if (!b) return;
-      var card = b.closest('.w-card'), media = card.querySelector('.w-media');
-      if (current && current !== card) restore(current);
-      card._orig = media.innerHTML; current = card;
-      var img = media.querySelector('img'), v = document.createElement('video');
-      v.controls = true; v.playsInline = true; v.preload = 'auto'; v.poster = img.getAttribute('src'); v.src = b.dataset.src; v.setAttribute('playsinline', '');
-      media.innerHTML = ''; media.appendChild(v);
-      v.play().catch(function () {});
-      v.addEventListener('ended', function () { restore(card); current = null; });
+      openModal('<video class="vplayer" src="' + esc(b.dataset.src) + '" controls autoplay playsinline preload="auto"></video>');
+      rows.classList.add('paused');
     });
+    var resume = null;
+    rows.addEventListener('pointerdown', function () { clearTimeout(resume); rows.classList.add('paused'); });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { rows.addEventListener(ev, function () { clearTimeout(resume); resume = setTimeout(function () { if (!document.getElementById('modal').classList.contains('open')) rows.classList.remove('paused'); }, 1800); }); });
+    var mo = document.getElementById('modal');
+    new MutationObserver(function () { if (!mo.classList.contains('open')) rows.classList.remove('paused'); }).observe(mo, { attributes: true, attributeFilter: ['class'] });
   }
   buildWorks();
 
