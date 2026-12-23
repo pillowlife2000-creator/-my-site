@@ -89,16 +89,18 @@
     .intro-sec { padding: 0 0 3.5rem; }
     .intro-sec .explainer { max-width: 960px; margin: 0 auto; }
     .marquee { direction: ltr; overflow: hidden; padding: 0.4rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .marquee-track { display: flex; align-items: center; width: max-content; gap: 3.5rem; list-style: none; padding: 0 1.75rem; animation: marquee 48s linear infinite; }
+    .marquee-track { display: flex; align-items: center; width: max-content; gap: 3.5rem; list-style: none; padding: 0 1.75rem; animation: marquee 80s linear infinite; }
     .marquee:hover .marquee-track { animation-play-state: paused; }
     .marquee-track li { flex: none; display: flex; align-items: center; }
     .marquee-track img { display: block; height: 64px; width: auto; max-width: 190px; object-fit: contain; }
+    .marquee-track li.minor img { height: 38px; max-width: 120px; opacity: 0.8; }
+    .marquee-track li.minor.tall img { height: 52px; max-width: 80px; }
     .marquee-track li.tall img { height: 84px; max-width: 120px; }
     @keyframes marquee { to { transform: translateX(-50%); } }
     @keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
     .marquee { display: grid; gap: 1rem; }
     .marquee-track.rev { animation-name: marquee-rev; }
-    @media (max-width: 600px) { .marquee-track { gap: 2.4rem; padding: 0 1.2rem; animation-duration: 40s; } .marquee-track img { height: 52px; max-width: 150px; } .marquee-track li.tall img { height: 70px; max-width: 100px; } }
+    @media (max-width: 600px) { .marquee-track { gap: 2.4rem; padding: 0 1.2rem; animation-duration: 64s; } .marquee-track img { height: 52px; max-width: 150px; } .marquee-track li.tall img { height: 70px; max-width: 100px; } .marquee-track li.minor img { height: 30px; max-width: 96px; } .marquee-track li.minor.tall img { height: 44px; max-width: 64px; } }
     @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee-track { animation: none; } .marquee-track li[aria-hidden] { display: none; } }
     .clients-strip { padding: 3rem 0 2.5rem; text-align: center; }
     .clients-strip h2 { font-size: 1.1rem; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 1.2rem; }
@@ -304,6 +306,23 @@
     @keyframes hint { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
     .fly.static { height: 100vh; height: 100svh; }
     .fly.static .fly-bar, .fly.static .fly-hint { display: none; }
+    /* HERO: 3:4 picture with the copy beside/below it */
+    .fly.static { height: auto; background: #0e0e0d; }
+    .fly.static .fly-stick { position: static; height: auto; overflow: visible; display: grid; gap: 1.6rem; padding: 92px 0 2.6rem; justify-items: center; }
+    @media (max-width: 899px) { .fly.static .fly-stick { gap: 1rem; padding-top: 84px; padding-bottom: 2rem; } .fly.static .fly-step .eyebrow { margin-bottom: 0.5rem; } .fly.static .fly-step h1 { margin-bottom: 0.9rem; } .fly.static .hero-ctas .btn-ghost { display: none; } }
+    .fly.static .hero-media { position: relative; width: min(calc(100% - 2.4rem), calc(46svh * 0.75)); aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: #000; }
+    .fly.static .hero-media .fly-poster, .fly.static .hero-media .hero-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fly.static .fly-shade, .fly.static .fly-hint, .fly.static .fly-bar { display: none; }
+    .fly.static .fly-copy { position: static; width: 100%; }
+    .fly.static .fly-step { position: static; }
+    .fly.static .fly-step:not(:first-child) { display: none; }
+    .fly.static .fly-step h1 { font-size: clamp(1.7rem, 6vw, 3rem); line-height: 1.2; }
+    @media (min-width: 900px) {
+      .fly.static .fly-stick { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: center; gap: 4rem; max-width: 1200px; margin: 0 auto; padding: 120px 2rem 4rem; min-height: 100svh; box-sizing: border-box; }
+      .fly.static .hero-media { width: 100%; max-height: calc(100svh - 190px); justify-self: end; }
+      .fly.static .fly-copy { order: -1; }
+      .fly.static .fly-step h1 { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+    }
     .fly.plain { height: auto; background: var(--white); }
     .fly.plain .fly-stick { position: static; height: auto; }
     .fly.plain .fly-poster, .fly.plain .fly-shade { display: none; }
@@ -402,10 +421,11 @@
 
 <section class="fly" id="top" aria-label="סיור וירטואלי בפרויקט">
   <div class="fly-stick">
-    <picture><source media="(max-width: 900px)" srcset="media/hero/poster-m.jpg" /><img class="fly-poster" id="flyPoster" src="media/hero/poster.jpg" width="1920" height="1072" alt="" role="presentation" fetchpriority="high" /></picture>
+    <div class="hero-media">
+      <img class="fly-poster" id="flyPoster" src="media/hero/poster-34.jpg" width="1080" height="1440" alt="לוח קלאפר של DREAM על סט צילום" fetchpriority="high" />
+      <video id="heroLoop" class="hero-loop" muted loop playsinline preload="none" aria-hidden="true"></video>
+    </div>
     <video id="flyVideo" muted playsinline preload="none" aria-hidden="true" hidden></video>
-    <video id="heroLoop" class="hero-loop" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="fly-shade"></div>
     <div class="fly-copy">
       <div class="wrap fly-step on" data-from="0" data-to="0.3">
         <span class="eyebrow">הפקת פרסומות לנדל״ן</span>
@@ -441,18 +461,18 @@
   </div>
   <div class="marquee" id="clientMarquee">
     <ul class="marquee-track">
-        <li class="tall"><img src="images/clients/top-sharon.webp" width="133" height="200" alt="TOP במרחבי השרון" loading="lazy" /></li>
-        <li><img src="images/clients/smood.webp" width="626" height="168" alt="סמוד" loading="lazy" /></li>
-        <li class="tall"><img src="images/clients/y38.webp" width="159" height="200" alt="ירמיהו 38 ירושלים, by Ir Shalem" loading="lazy" /></li>
-        <li class="tall"><img src="images/clients/psagot.webp" width="188" height="200" alt="פסגות" loading="lazy" /></li>
-        <li class="tall"><img src="images/clients/yechida.webp" width="192" height="200" alt="היחידה הארצית לחקירות וביטחון" loading="lazy" /></li>
+      <li><img src="images/clients/zeitouni.webp" width="533" height="168" alt="קבוצת זיתוני" loading="lazy" /></li>
+      <li><img src="images/clients/eshkol.webp" width="328" height="168" alt="אשכול מגורים" loading="lazy" /></li>
+      <li class="tall"><img src="images/clients/brodetsky.webp" width="261" height="200" alt="ברודצקי By Goshen" loading="lazy" /></li>
+      <li class="tall"><img src="images/clients/top-sharon.webp" width="133" height="200" alt="TOP במרחבי השרון" loading="lazy" /></li>
+      <li><img src="images/clients/asha.webp" width="308" height="168" alt="אשא" loading="lazy" /></li>
+      <li class="tall"><img src="images/clients/y38.webp" width="159" height="200" alt="ירמיהו 38 ירושלים, by Ir Shalem" loading="lazy" /></li>
     </ul>
     <ul class="marquee-track rev">
-        <li class="tall"><img src="images/clients/brodetsky.webp" width="261" height="200" alt="ברודצקי By Goshen" loading="lazy" /></li>
-        <li><img src="images/clients/asha.webp" width="308" height="168" alt="אשא" loading="lazy" /></li>
-        <li><img src="images/clients/eshkol.webp" width="328" height="168" alt="אשכול מגורים" loading="lazy" /></li>
-        <li><img src="images/clients/zeitouni.webp" width="533" height="168" alt="קבוצת זיתוני" loading="lazy" /></li>
-        <li><img src="images/clients/teva-castel.webp" width="444" height="168" alt="טבע קסטל" loading="lazy" /></li>
+      <li class="tall minor"><img src="images/clients/psagot.webp" width="188" height="200" alt="פסגות" loading="lazy" /></li>
+      <li class="minor"><img src="images/clients/smood.webp" width="626" height="168" alt="סמוד" loading="lazy" /></li>
+      <li class="minor"><img src="images/clients/teva-castel.webp" width="444" height="168" alt="טבע קסטל" loading="lazy" /></li>
+      <li class="tall minor"><img src="images/clients/yechida.webp" width="192" height="200" alt="היחידה הארצית לחקירות וביטחון" loading="lazy" /></li>
     </ul>
   </div>
 </section>
@@ -823,7 +843,7 @@
         lanes.forEach(function (l) {
           if (l.held) return;
           var w = W(l);
-          l.pos += l.dir * 0.04 * dt;
+          l.pos += l.dir * 0.065 * dt;
           if (l.pos >= 2 * w) l.pos -= w; else if (l.pos < w) l.pos += w;
           l.el.scrollLeft = l.pos;
         });
@@ -903,7 +923,7 @@
     var cn = navigator.connection || {};
     if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches || cn.saveData || /(^|-)(2g|3g)$/.test(cn.effectiveType || '')) return;
     function go() {
-      v.src = window.innerWidth < 900 ? 'media/hero/loop-m.mp4' : 'media/hero/loop-d.mp4';
+      v.src = 'media/hero/loop-34.mp4';
       v.addEventListener('loadeddata', function () { v.classList.add('ready'); v.play().catch(function () {}); }, { once: true });
       v.load();
     }
