@@ -44,7 +44,6 @@ window.SITE_MEDIA = {
   featured: '',
   // שאר הסרטונים בתיקייה מופיעים מתחת לראשי, ונפתחים בלחיצה. אפשר להוסיף גם כאן ידנית:
   moreVideos: [
-    { src: 'media/reels/dream-intro.mp4', poster: 'media/reels/dream-intro.jpg', title: 'DREAM', row: 0, wide: true },
     { src: 'media/reels/vida.mp4', poster: 'media/reels/vida.jpg', title: 'וידה', row: 0 },
     { src: 'media/reels/eshkol-sirkin.mp4', poster: 'media/reels/eshkol-sirkin.jpg', title: 'אשכול מגורים', row: 0 },
     { src: 'media/reels/sharon.mp4', poster: 'media/reels/sharon.jpg', title: 'במרחבי השרון', row: 0 },
