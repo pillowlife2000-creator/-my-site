@@ -2,9 +2,9 @@
    Fill in the two IDs below to turn tracking on. While an ID is empty, nothing loads.
    Meta Pixel ID:      Meta Events Manager → Connect data source → Web
    LinkedIn Partner ID: LinkedIn Campaign Manager → Analyze → Insight Tag */
-/* Lead emails: create a free form at formspree.io with your email, then paste its endpoint here
-   (looks like https://formspree.io/f/xxxxxxxx). Every form submission is emailed to you and kept in the Formspree inbox. */
-window.LEAD_EMAIL_ENDPOINT = '';
+/* Lead emails: every form submission is emailed via FormSubmit (formsubmit.co, no account needed).
+   The first submission sends one activation email to the address below; click the link in it once. */
+window.LEAD_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/pillow.life2000@gmail.com';
 
 (function () {
   var META_PIXEL_ID = '';
