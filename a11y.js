@@ -17,9 +17,10 @@
     '.a11y-ui{font-family:Arial,Helvetica,sans-serif!important;direction:rtl}',
     '.a11y-btn{position:fixed;z-index:9998;left:16px;bottom:86px;width:54px;height:54px;border:2px solid #fff;background:#0b0b0a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:0}',
     '.a11y-btn:focus-visible,.a11y-panel button:focus-visible{outline:3px solid #ffe600;outline-offset:2px}',
-    '@media(max-width:900px){.a11y-btn{bottom:148px;width:50px;height:50px}}',
+    '@media(max-width:900px){.a11y-btn{bottom:auto;top:86px;left:8px;width:46px;height:46px}}',
+    'html.a11y-contrast .reveal,html.a11y-stop .reveal{opacity:1!important;transform:none!important}',
     '.a11y-panel{position:fixed;z-index:9999;left:16px;bottom:150px;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 180px);overflow:auto;background:#fff;color:#111;border:2px solid #0b0b0a;padding:1rem;box-shadow:0 12px 40px rgba(0,0,0,.35)}',
-    '@media(max-width:900px){.a11y-panel{bottom:210px}}',
+    '@media(max-width:900px){.a11y-panel{bottom:auto;top:140px;left:8px;max-height:calc(100vh - 160px)}}',
     '.a11y-panel[hidden]{display:none}',
     '.a11y-panel h2{font-size:1.1rem;margin:0 0 .7rem;color:#111}',
     '.a11y-panel .g{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}',
@@ -50,7 +51,8 @@
     + '<button type="button" data-k="links" aria-pressed="false">הדגשת קישורים</button><button type="button" data-k="font" aria-pressed="false">גופן קריא</button>'
     + '<button type="button" data-k="stop" aria-pressed="false">עצירת תנועה</button><button type="button" data-k="cursor" aria-pressed="false">סמן גדול</button>'
     + '</div><button type="button" class="r" data-a="reset">איפוס הגדרות</button><a href="accessibility.html">הצהרת נגישות</a>';
-  document.body.appendChild(btn); document.body.appendChild(panel);
+  var live = document.createElement('div'); live.className = 'a11y-ui'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+  document.body.appendChild(btn); document.body.appendChild(panel); document.body.appendChild(live);
 
   btn.addEventListener('click', function () { var o = panel.hidden; panel.hidden = !o; btn.setAttribute('aria-expanded', String(o)); if (o) panel.querySelector('button').focus(); });
   panel.addEventListener('click', function (e) {
@@ -60,7 +62,9 @@
     else if (b.dataset.a === 'minus') st.t = Math.max((st.t || 0) - 1, 0);
     else if (b.dataset.a === 'reset') st = {};
     apply();
+    live.textContent = b.dataset.a === 'reset' ? 'ההגדרות אופסו' : b.dataset.k ? b.textContent + (st[b.dataset.k] ? ': פעיל' : ': כבוי') : 'גודל הטקסט: ' + (st.t || 0) + ' מתוך 3';
   });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
   apply();
 })();
